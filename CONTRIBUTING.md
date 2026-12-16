@@ -1,0 +1,77 @@
+# Como contribuir
+
+Obrigado pelo interesse. Este guia descreve o padrão que todo problema deve seguir.
+
+## Regras de conteúdo
+
+1. **Nunca copie enunciados oficiais.** Use o link do caderno e escreva um resumo curto, com suas palavras.
+2. **Marque a origem corretamente** (`oficial`, `adaptada` ou `autoral`).
+   Uma questão adaptada deve indicar qual questão a inspirou.
+3. **Nunca invente** dados sobre a OBI (ano, nível, fase, número da tarefa).
+   Toda informação de `aparicoes` deve ser conferida no caderno oficial.
+4. **Explique o porquê**, não só o quê: ideia, justificativa, complexidade e erros comuns.
+5. **Questões autorais** precisam de gabarito conferido. Sempre que possível,
+   confira com um programa de força bruta.
+
+## Estrutura de um problema
+
+```
+problemas/programacao/<ano>-<nome-em-kebab-case>/
+  problema.json
+  explicacao.md
+  solucoes/
+    solucao.py
+    Solucao.java   (opcional)
+    solucao.cpp    (opcional)
+```
+
+Nomes de pastas e arquivos usam letras minúsculas, sem acentos e com hífen entre as palavras.
+
+## Formato do `problema.json`
+
+```json
+{
+  "id": "2021-retangulo",
+  "titulo": "Retângulo",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "retangulo",
+  "aparicoes": [
+    { "nivel": "p2", "fase": 2, "turno": "A", "tarefa": 4, "caderno": "https://..." }
+  ],
+  "assuntos": ["somas-de-prefixo", "conjuntos", "geometria"],
+  "dificuldade": 3,
+  "solucoes": { "python": "solucoes/solucao.py" },
+  "referencias": [ { "titulo": "...", "url": "https://..." } ]
+}
+```
+
+| Campo | Valores |
+|---|---|
+| `modalidade` | `programacao` ou `iniciacao` |
+| `origem` | `oficial`, `adaptada` ou `autoral` |
+| `aparicoes[].nivel` | `pm` (Mirim), `pj` (Júnior), `p1`, `p2`, `ps` (Sênior); na Iniciação: `ij`, `i1`, `i2` |
+| `aparicoes[].turno` | `"A"`, `"B"` ou `null` quando a fase teve um turno só |
+| `dificuldade` | 1 a 5 (estimativa do projeto, veja a escala abaixo) |
+
+### Escala de dificuldade
+
+1. Entrada/saída, condicionais e laços simples.
+2. Estruturas básicas (listas, strings, dicionários) ou uma observação matemática simples.
+3. Exige uma ideia algorítmica clássica (dois ponteiros, guloso, somas de prefixo) ou cuidado com eficiência.
+4. Algoritmos de nível intermediário (programação dinâmica, grafos, busca binária na resposta).
+5. Técnicas avançadas da ementa do Nível 2/Sênior.
+
+## Padrão das soluções
+
+- O cabeçalho do arquivo deve trazer a edição, o nível, a fase, o turno, a tarefa e o link do enunciado.
+- Os comentários devem explicar a **intenção** de cada bloco, não repetir a sintaxe.
+- Use apenas a biblioteca padrão da linguagem (como na prova).
+- Teste com os exemplos do enunciado e, quando possível, envie no Pratique antes de abrir o PR.
+
+## Commits
+
+Mensagens no formato `tipo(escopo): descrição`, por exemplo
+`docs(problemas): adiciona explicação do Retângulo`.
+Tipos usados: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.

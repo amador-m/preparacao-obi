@@ -1,0 +1,43 @@
+{
+  "id": "2021-retangulo",
+  "titulo": "Retângulo",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "retangulo",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2p2.pdf"
+    },
+    {
+      "nivel": "p1",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2p1.pdf"
+    }
+  ],
+  "assuntos": [
+    "somas-de-prefixo",
+    "conjuntos",
+    "geometria"
+  ],
+  "dificuldade": 3,
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "2021-cifra-da-nlogonia",
+  "titulo": "Cifra da Nlogônia",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "cifra",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p2.pdf"
+    }
+  ],
+  "assuntos": [
+    "strings"
+  ],
+  "dificuldade": 2,
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

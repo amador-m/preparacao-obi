@@ -1,0 +1,49 @@
+{
+  "id": "2021-zero-para-cancelar",
+  "titulo": "Zero para cancelar",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "zero",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p2.pdf"
+    },
+    {
+      "nivel": "p1",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p1.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "lacos",
+    "pilha"
+  ],
+  "dificuldade": 1,
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

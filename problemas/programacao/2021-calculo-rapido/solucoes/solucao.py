@@ -1,4 +1,6 @@
-# Exercício 1 Nível 2 Fase 2: Cálculo Rápido
+# OBI 2021 · Programação Nível 2 · Fase 2 (Turno B) · Tarefa 1: Cálculo rápido
+# Enunciado oficial: https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf
+# Explicação da ideia e da complexidade: ver explicacao.md nesta pasta
 
 # lê os 3 números inteiros
 S = int(input())
@@ -17,5 +19,3 @@ for numero in range(A, B + 1):
 
 # imprime o resultado final
 print(contador)
-
-

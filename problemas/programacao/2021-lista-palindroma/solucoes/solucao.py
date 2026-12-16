@@ -1,3 +1,7 @@
+# OBI 2021 · Programação Nível 2 · Fase 2 (Turno B) · Tarefa 2: Lista palíndroma
+# Enunciado oficial: https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf
+# Explicação da ideia e da complexidade: ver explicacao.md nesta pasta
+
 # lê o número de elementos
 N = int(input())
 

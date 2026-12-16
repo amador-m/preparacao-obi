@@ -1,4 +1,6 @@
-# Exercício 4 Nível 2 Fase 1: Zero para Cancelar
+# OBI 2021 · Programação Nível 2 · Fase 1 · Tarefa 2: Zero para cancelar
+# Enunciado oficial: https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p2.pdf
+# Explicação da ideia e da complexidade: ver explicacao.md nesta pasta
 
 # lê o número de operações
 N = int(input())

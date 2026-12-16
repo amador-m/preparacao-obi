@@ -1,4 +1,6 @@
-# Exercício 3 Nível 2 Fase 1: Tempo de Resposta
+# OBI 2021 · Programação Nível 2 · Fase 1 · Tarefa 3: Tempo de resposta
+# Enunciado oficial: https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p2.pdf
+# Explicação da ideia e da complexidade: ver explicacao.md nesta pasta
 
 # número de eventos/registros
 N = int(input())

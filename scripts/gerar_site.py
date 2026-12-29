@@ -180,6 +180,8 @@ def validar(dados: dict, pasta: Path) -> list[str]:
         elif not (pasta / caminho).is_file():
             erros.append(f"arquivo de solução não encontrado: {caminho}")
 
+    if "gabarito_oficial" in dados and not str(dados["gabarito_oficial"]).startswith("https://"):
+        erros.append("'gabarito_oficial' (opcional) deve ser um link https://")
     if "complexidade" in dados and not isinstance(dados["complexidade"], str):
         erros.append("'complexidade' (opcional) deve ser texto, ex.: \"O(N)\"")
 

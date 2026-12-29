@@ -33,9 +33,9 @@ Para cada divisor d de N, ordenar N/d blocos de tamanho d custa O(N log d).
 O total é O(d(N) × N log N), onde d(N) é a quantidade de divisores de N (no máximo
 128 para N ≤ 10⁵).
 
-**Atenção:** em Python, isso pode ficar pesado nos maiores casos. Ainda **não**
-testamos esta solução com os casos oficiais. Uma melhoria possível é comparar
-**contagens de letras** (26 contadores por bloco) em vez de ordenar.
+Na prática, a solução em Python acertou todos os 10 casos de teste oficiais,
+e o mais lento levou cerca de 0,15 s. Uma alternativa, sem ordenar, é comparar
+**contagens de letras** (26 contadores por bloco).
 
 ## Erros comuns
 

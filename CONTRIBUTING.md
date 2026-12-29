@@ -56,6 +56,7 @@ Nomes de pastas e arquivos usam letras minúsculas, sem acentos e com hífen ent
 | `aparicoes[].turno` | `"A"`, `"B"` ou `null` quando a fase teve um turno só |
 | `dificuldade` | 1 a 5 (estimativa do projeto, veja a escala abaixo) |
 | `assuntos` | códigos cadastrados em `ASSUNTOS`, em `scripts/gerar_site.py` (um assunto novo precisa ser cadastrado lá) |
+| `gabarito_oficial` | opcional: link do ZIP com os casos de teste oficiais (veja abaixo) |
 | `inspirado_em` | obrigatório quando `origem` é `adaptada`: a questão que serviu de inspiração |
 
 Antes de enviar, rode `python scripts/gerar_site.py`. Se algum campo estiver
@@ -89,6 +90,19 @@ Regras:
 3. **Não copie os casos de teste oficiais.** Crie casos próprios.
 4. Inclua casos de borda (valores mínimos e máximos, empates, listas de um
    elemento) além dos aleatórios.
+
+### Casos de teste oficiais (conferência local)
+
+A OBI publica os casos de teste usados na prova (o "gabarito" de cada tarefa,
+em ZIP). Coloque o link no campo `gabarito_oficial` do `problema.json` e rode:
+
+```
+python scripts/verificar_oficiais.py 2021-retangulo
+```
+
+O script baixa os casos para `.oficiais/` (ignorada pelo Git) e confere a
+solução. Esses arquivos **não** devem ser copiados para o repositório: o
+material é da OBI. Por isso a verificação é local e não roda no GitHub Actions.
 
 Java e C++ são compilados automaticamente (`javac` e `g++ -O2 -std=c++17`).
 Se o compilador não estiver instalado no seu computador, os testes daquela

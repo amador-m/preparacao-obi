@@ -30,6 +30,7 @@
   "solucoes": {
     "python": "solucoes/solucao.py"
   },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/gabaritos/2021f2bp1_calculo.zip",
   "referencias": [
     {
       "titulo": "Pratique (correção automática oficial)",

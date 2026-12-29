@@ -1,6 +1,6 @@
 # Poligrama
 
-> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno B), Tarefa 3
+> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno B), Tarefa 3 (também Sênior)
 > **Enunciado:** [caderno oficial](https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf)
 > **Assuntos:** strings, divisores, força bruta · **Dificuldade:** 3/5
 

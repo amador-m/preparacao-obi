@@ -1,6 +1,6 @@
 # Retângulo
 
-> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno A), Tarefa 4 (também Nível 1)
+> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno A), Tarefa 4 (também Nível 1 e Sênior)
 > **Enunciado:** [caderno oficial](https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2p2.pdf)
 > **Assuntos:** somas de prefixo, conjuntos, geometria · **Dificuldade:** 3/5
 

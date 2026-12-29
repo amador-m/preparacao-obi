@@ -30,10 +30,12 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 | [Cifra da Nlogônia](problemas/programacao/2021-cifra-da-nlogonia/explicacao.md) | 2021 | P2 · F1 | strings | 2/5 |
 | [Média ou mediana](problemas/programacao/2021-media-ou-mediana/explicacao.md) | 2021 | P2 · F2 (A) | matemática | 2/5 |
 | [Passatempo](problemas/programacao/2021-passatempo/explicacao.md) | 2021 | P2 · F2 (A) | simulação, matrizes | 3/5 |
+| [Sanduíche](problemas/programacao/2021-sanduiche/explicacao.md) | 2021 | P2 · F2 (A) | força bruta, máscaras de bits | 3/5 |
 | [Retângulo](problemas/programacao/2021-retangulo/explicacao.md) | 2021 | P2 · F2 (A) | somas de prefixo, geometria | 3/5 |
 | [Cálculo rápido](problemas/programacao/2021-calculo-rapido/explicacao.md) | 2021 | P2 · F2 (B) | força bruta | 1/5 |
 | [Lista palíndroma](problemas/programacao/2021-lista-palindroma/explicacao.md) | 2021 | P2 · F2 (B) | dois ponteiros, guloso | 3/5 |
 | [Poligrama](problemas/programacao/2021-poligrama/explicacao.md) | 2021 | P2 · F2 (B) | strings, divisores | 3/5 |
+| [Senha da Vó Zinha](problemas/programacao/2021-senha-da-vo-zinha/explicacao.md) | 2021 | P2 · F2 (B) | strings, contagem | 3/5 |
 
 Legenda: **P2** = Programação Nível 2; **F2 (A)** = Fase 2, Turno A. Vários
 problemas também caíram em outros níveis; isso está registrado no

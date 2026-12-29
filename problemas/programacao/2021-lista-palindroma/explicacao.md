@@ -1,6 +1,6 @@
 # Lista palíndroma
 
-> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno B), Tarefa 2 (também Nível 1)
+> **Origem:** oficial · OBI 2021 · Programação Nível 2, Fase 2 (Turno B), Tarefa 2 (também Nível 1 e Sênior)
 > **Enunciado:** [caderno oficial](https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf)
 > **Assuntos:** dois ponteiros, guloso · **Dificuldade:** 3/5
 

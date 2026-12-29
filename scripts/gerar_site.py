@@ -79,6 +79,8 @@ ASSUNTOS = {
     "guloso": "Guloso",
     "dois-ponteiros": "Dois ponteiros",
     "somas-de-prefixo": "Somas de prefixo",
+    "bitmask": "Máscaras de bits",
+    "contagem": "Contagem",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)

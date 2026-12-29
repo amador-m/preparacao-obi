@@ -19,6 +19,13 @@
       "turno": "A",
       "tarefa": 2,
       "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2p1.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2ps.pdf"
     }
   ],
   "assuntos": [

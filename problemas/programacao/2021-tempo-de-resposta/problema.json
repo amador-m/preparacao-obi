@@ -33,6 +33,7 @@
     "dicionarios"
   ],
   "dificuldade": 2,
+  "complexidade": "O(N log N)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

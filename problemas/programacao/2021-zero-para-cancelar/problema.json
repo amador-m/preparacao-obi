@@ -33,6 +33,7 @@
     "pilha"
   ],
   "dificuldade": 1,
+  "complexidade": "O(N)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

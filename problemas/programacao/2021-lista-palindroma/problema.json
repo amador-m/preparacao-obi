@@ -26,6 +26,7 @@
     "guloso"
   ],
   "dificuldade": 3,
+  "complexidade": "O(N)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

@@ -30,7 +30,7 @@ Como os tamanhos são testados do menor para o maior, a primeira raiz encontrada
 ## Complexidade
 
 Para cada divisor d de N, ordenar N/d blocos de tamanho d custa O(N log d).
-O total é O(σ(N) × N log N), onde σ(N) é a quantidade de divisores (no máximo
+O total é O(d(N) × N log N), onde d(N) é a quantidade de divisores de N (no máximo
 128 para N ≤ 10⁵).
 
 **Atenção:** em Python, isso pode ficar pesado nos maiores casos. Ainda **não**

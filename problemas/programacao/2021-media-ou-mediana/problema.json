@@ -18,6 +18,7 @@
     "matematica"
   ],
   "dificuldade": 2,
+  "complexidade": "O(1)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

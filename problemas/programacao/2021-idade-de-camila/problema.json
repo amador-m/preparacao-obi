@@ -26,6 +26,7 @@
     "ordenacao"
   ],
   "dificuldade": 1,
+  "complexidade": "O(1)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

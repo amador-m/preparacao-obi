@@ -1,0 +1,6 @@
+highlight.js 11.13.0 (pacote @highlightjs/cdn-assets, build "common")
+Origem: https://www.npmjs.com/package/@highlightjs/cdn-assets
+Licença: BSD 3-Clause (arquivo LICENSE nesta pasta)
+
+Cópia local de propósito: o site não depende de nenhum servidor externo.
+Para atualizar, substitua highlight.min.js por uma versão nova do mesmo pacote.

@@ -19,6 +19,7 @@ Obrigado pelo interesse. Este guia descreve o padrão que todo problema deve seg
 problemas/programacao/<ano>-<nome-em-kebab-case>/
   problema.json
   explicacao.md
+  testes/          (01.in, 01.out, 02.in, 02.out...)
   solucoes/
     solucao.py
     Solucao.java   (opcional)
@@ -67,6 +68,31 @@ errado, o script lista todos os erros e não gera o site.
 3. Exige uma ideia algorítmica clássica (dois ponteiros, guloso, somas de prefixo) ou cuidado com eficiência.
 4. Algoritmos de nível intermediário (programação dinâmica, grafos, busca binária na resposta).
 5. Técnicas avançadas da ementa do Nível 2/Sênior.
+
+## Casos de teste
+
+Cada problema tem uma pasta `testes/` com pares `NN.in` (entrada) e `NN.out`
+(saída esperada): `01.in`/`01.out`, `02.in`/`02.out`...
+
+```
+python scripts/testar.py                  # roda todas as soluções em todos os testes
+python scripts/testar.py 2021-retangulo   # só um problema
+```
+
+Regras:
+
+1. **A saída esperada nunca vem da solução que está sendo testada.** Use uma
+   força bruta, uma implementação independente ou uma entrada construída a
+   partir da resposta. Veja os exemplos em `scripts/gerar_testes.py`.
+2. **Respeite as restrições oficiais** do enunciado. Não gere casos para
+   situações que o enunciado não define.
+3. **Não copie os casos de teste oficiais.** Crie casos próprios.
+4. Inclua casos de borda (valores mínimos e máximos, empates, listas de um
+   elemento) além dos aleatórios.
+
+Java e C++ são compilados automaticamente (`javac` e `g++ -O2 -std=c++17`).
+Se o compilador não estiver instalado no seu computador, os testes daquela
+linguagem são pulados com aviso; no GitHub Actions todos são executados.
 
 ## Padrão das soluções
 

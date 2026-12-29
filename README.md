@@ -83,6 +83,14 @@ python -m http.server -d _site
 
 Depois, abra <http://localhost:8000>. A pasta `_site/` é gerada a cada execução e não vai para o Git.
 
+Para rodar os testes de todas as soluções:
+
+```
+python scripts/testar.py
+```
+
+O GitHub Actions roda os testes e gera o site a cada push e a cada Pull Request.
+
 ## Materiais recomendados
 
 - [Pratique](https://olimpiada.ic.unicamp.br/pratique/): problemas oficiais com correção automática

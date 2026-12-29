@@ -1,0 +1,43 @@
+# Workflow do GitHub Actions: roda a cada push e a cada Pull Request.
+#
+# Job "verificar":
+#   1. roda todas as soluções contra os casos de teste (scripts/testar.py);
+#   2. gera o site (scripts/gerar_site.py), o que também VALIDA todos os
+#      problema.json.
+# Se qualquer passo falhar, o GitHub marca o commit/PR com um X vermelho.
+#
+# (A publicação no GitHub Pages entra no passo 6, como um segundo job que
+#  só roda no main e só depois que "verificar" passar.)
+
+name: Testes e site
+
+on:
+  push:
+  pull_request:
+
+# Permissão mínima: este job só precisa ler o repositório.
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+
+      - name: Instalar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"   # última versão estável do Python 3
+          cache: pip              # reaproveita o download do Markdown entre execuções
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar os testes das soluções
+        run: python scripts/testar.py
+
+      - name: Gerar o site (valida os problema.json)
+        run: python scripts/gerar_site.py

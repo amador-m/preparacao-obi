@@ -1,0 +1,44 @@
+{
+  "id": "2021-senha-da-vo-zinha",
+  "titulo": "Senha da Vó Zinha",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "senha",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "B",
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 2,
+      "turno": "B",
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bps.pdf"
+    }
+  ],
+  "assuntos": [
+    "strings",
+    "contagem",
+    "matematica"
+  ],
+  "dificuldade": 3,
+  "complexidade": "O(N + M · K log K)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

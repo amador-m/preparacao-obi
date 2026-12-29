@@ -79,6 +79,8 @@ ASSUNTOS = {
     "guloso": "Guloso",
     "dois-ponteiros": "Dois ponteiros",
     "somas-de-prefixo": "Somas de prefixo",
+    "bitmask": "Máscaras de bits",
+    "contagem": "Contagem",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)
@@ -312,8 +314,10 @@ def pagina(saida: Path, caminho: str, titulo: str, descricao: str, conteudo: str
     if com_codigo or com_js:
         scripts.append(f'<script src="{raiz}estatico/js/site.js" defer></script>')
     scripts = "\n".join(scripts)
+    # Na página inicial o título já é o nome do site: evita "Preparação OBI · Preparação OBI".
+    titulo_aba = titulo if titulo == "Preparação OBI" else f"{titulo} · Preparação OBI"
     html_final = modelo("base.html").substitute(
-        titulo=e(titulo),
+        titulo_aba=e(titulo_aba),
         descricao=e(descricao),
         raiz=raiz,
         conteudo=conteudo,

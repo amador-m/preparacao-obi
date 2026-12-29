@@ -1,4 +1,4 @@
-"""Gera os casos de teste (testes/NN.in e NN.out) dos problemas de 2021.
+"""Gera os casos de teste (testes/NN.in e NN.out) dos 12 problemas de 2021.
 
 Uso (a partir da raiz do repositório):
 
@@ -358,6 +358,121 @@ def poligrama() -> None:
     gravar("2021-poligrama", [(f"{len(p)}\n{p}\n", f"{oraculo(p)}\n") for p in palavras])
 
 
+# ---------------------------------------------------------------------------
+# Sanduíche. Dois oráculos:
+#  - força bruta ingênua (N <= 12): para cada subconjunto, testa um por um
+#    todos os pares proibidos (a solução faz isso com máscaras e reaproveita
+#    subconjuntos menores; aqui não há nenhum truque);
+#  - fórmula, para N = 20, em grafos com resposta conhecida.
+# Restrições: 1 <= N <= 20, 0 <= M <= 400, 1 <= X < Y <= N. Como só existem
+# 190 pares distintos com N = 20, o limite M <= 400 admite pares repetidos.
+# ---------------------------------------------------------------------------
+def sanduiche() -> None:
+    def oraculo(n, pares):
+        total = 0
+        for k in range(1, n + 1):
+            for grupo in itertools.combinations(range(1, n + 1), k):
+                presentes = set(grupo)
+                if not any(x in presentes and y in presentes for x, y in pares):
+                    total += 1
+        return total
+
+    def caso(n, pares, resposta):
+        return (f"{n} {len(pares)}\n" + "".join(f"{x} {y}\n" for x, y in pares), f"{resposta}\n")
+
+    exemplos = [(3, [(2, 3), (1, 2)], 4), (3, [], 7), (3, [(1, 2), (2, 3), (1, 3)], 3)]
+    for n, pares, esperado in exemplos:
+        assert oraculo(n, pares) == esperado, "oráculo não reproduz os exemplos oficiais"
+
+    casos = [caso(n, pares, oraculo(n, pares)) for n, pares in [
+        (1, []),                                  # um ingrediente só
+        (2, [(1, 2)]),                            # o único par é proibido
+        (4, [(1, 2), (1, 2), (3, 4)]),            # par repetido conta como uma proibição
+    ]]
+    # N = 20, resposta por fórmula
+    todos = list(itertools.combinations(range(1, 21), 2))
+    casos.append(caso(20, [], 2 ** 20 - 1))                                    # nenhuma proibição
+    casos.append(caso(20, todos, 20))                                          # tudo proibido: só sanduíches de 1 ingrediente
+    casos.append(caso(20, [(2 * i + 1, 2 * i + 2) for i in range(10)], 3 ** 10 - 1))  # 10 pares separados: 3 escolhas por par
+    casos.append(caso(20, [(1, j) for j in range(2, 21)], 2 ** 19))           # estrela: sem o 1 (2^19 - 1) + só o 1 (1)
+    casos.append(caso(20, todos + todos[:210], 20))                            # M = 400 com repetições
+    r = random.Random(11)
+    for _ in range(4):
+        n = r.randint(4, 12)
+        pares = [tuple(sorted(r.sample(range(1, n + 1), 2))) for _ in range(r.randint(0, 2 * n))]
+        casos.append(caso(n, pares, oraculo(n, pares)))
+    gravar("2021-sanduiche", casos)
+
+
+# ---------------------------------------------------------------------------
+# Senha da Vó Zinha. Dois oráculos independentes, conferidos entre si:
+#  - força bruta (casos pequenos): gera todas as senhas, ordena e pega a P-ésima;
+#  - contagem gulosa (casos grandes): da esquerda para a direita, escolhe a
+#    menor letra cujo "bloco" de senhas ainda contém a P-ésima. A solução
+#    converte P - 1 para base mista da direita para a esquerda; aqui o
+#    raciocínio é outro (descontar blocos inteiros).
+# Restrições: 1 <= N <= 500, 1 <= M <= N, 1 <= K <= 26, 1 <= P <= 10^9 e P
+# não passa do total de senhas. O enunciado não diz se uma palavra pode ter
+# letras repetidas, então os testes só usam palavras com letras distintas.
+# ---------------------------------------------------------------------------
+def senha() -> None:
+    def bruta(modelo, palavras, p):
+        todas = set()
+        for escolha in itertools.product(*palavras):
+            letras = iter(escolha)
+            todas.add("".join(next(letras) if c == "#" else c for c in modelo))
+        return sorted(todas)[p - 1]
+
+    def gulosa(modelo, palavras, p):
+        tamanhos = [len(set(w)) for w in palavras]
+        saida, k = [], 0
+        for c in modelo:
+            if c != "#":
+                saida.append(c)
+                continue
+            depois = math.prod(tamanhos[k + 1:])  # senhas para cada escolha desta letra
+            for letra in sorted(set(palavras[k])):
+                if p <= depois:
+                    saida.append(letra)
+                    break
+                p -= depois
+            k += 1
+        return "".join(saida)
+
+    def caso(modelo, palavras, p, resposta):
+        return (f"{len(modelo)} {len(palavras)} {len(palavras[0])}\n{modelo}\n"
+                + "".join(f"{w}\n" for w in palavras) + f"{p}\n", f"{resposta}\n")
+
+    alfabeto = "abcdefghijklmnopqrstuvwxyz"
+    exemplos = [("x#yy#z", ["ab", "cd"], 3, "xbyycz"), ("#gof", ["abc"], 2, "bgof")]
+    for modelo, palavras, p, esperado in exemplos:
+        assert bruta(modelo, palavras, p) == esperado == gulosa(modelo, palavras, p), "exemplos oficiais"
+
+    pequenos = [("#", ["z"], 1), ("a#b", ["cab"], 3), ("##", ["ba", "dc"], 1), ("##", ["ba", "dc"], 4),
+                ("#x#x#", ["ab", "ab", "ab"], 6)]
+    r = random.Random(12)
+    for _ in range(4):
+        m, k = r.randint(1, 4), r.randint(1, 4)
+        n = r.randint(m, m + 5)
+        posicoes = set(r.sample(range(n), m))
+        modelo = "".join("#" if i in posicoes else r.choice(alfabeto) for i in range(n))
+        palavras = ["".join(r.sample(alfabeto, k)) for _ in range(m)]
+        pequenos.append((modelo, palavras, r.randint(1, k ** m)))
+    casos = []
+    for modelo, palavras, p in pequenos:
+        resposta = bruta(modelo, palavras, p)
+        assert resposta == gulosa(modelo, palavras, p), "os dois oráculos discordam"
+        casos.append(caso(modelo, palavras, p, resposta))
+
+    # casos grandes (só a contagem gulosa; a força bruta seria impossível)
+    grande = "#" * 500
+    palavras = ["".join(r.sample(alfabeto, 26)) for _ in range(500)]
+    casos.append(caso(grande, palavras, 10 ** 9, gulosa(grande, palavras, 10 ** 9)))   # N = M = 500, K = 26, P máximo
+    casos.append(caso("#" + "a" * 499, [alfabeto[::-1]], 26, gulosa("#" + "a" * 499, [alfabeto[::-1]], 26)))  # última senha
+    gravar("2021-senha-da-vo-zinha", casos)
+
+
 if __name__ == "__main__":
-    for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama):
+    for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
+                  sanduiche, senha):
         gerar()

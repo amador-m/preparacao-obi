@@ -4,6 +4,8 @@ Material aberto de estudo para a **Olimpíada Brasileira de Informática (OBI)**
 problemas de provas anteriores com soluções comentadas, explicações do raciocínio
 e, em breve, questões autorais organizadas por assunto e dificuldade.
 
+**Site:** <https://amador-m.github.io/preparacao-obi/>
+
 > Este é um projeto independente e educacional. **Não é um material oficial da OBI.**
 > Os enunciados oficiais não são reproduzidos aqui: cada problema aponta para o
 > caderno de provas publicado em <https://olimpiada.ic.unicamp.br/>.

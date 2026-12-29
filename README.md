@@ -1,56 +1,91 @@
-# Preparação OBI 2026 – CEFSA 🏅💻
+# Preparação OBI
 
-Este repositório faz parte do projeto de preparação dos alunos para a **Olimpíada Brasileira de Informática (OBI) 2026**, desenvolvido no **Centro Educacional da Fundação Salvador Arena**.
+Material aberto de estudo para a **Olimpíada Brasileira de Informática (OBI)**:
+problemas de provas anteriores com soluções comentadas, explicações do raciocínio
+e, em breve, questões autorais organizadas por assunto e dificuldade.
 
-Aqui você encontrará resoluções de exercícios da OBI **em Python**, materiais de apoio e códigos utilizados nas aulas e videoaulas do projeto.
+> Este é um projeto independente e educacional. **Não é um material oficial da OBI.**
+> Os enunciados oficiais não são reproduzidos aqui: cada problema aponta para o
+> caderno de provas publicado em <https://olimpiada.ic.unicamp.br/>.
 
----
+## O que você encontra aqui
 
-## 📌 Objetivos do Projeto
+- **Problemas oficiais resolvidos**, cada um com um link para o enunciado, uma
+  solução comentada e uma explicação de **por que** a solução funciona e qual é
+  sua complexidade.
+- **Classificação clara de origem:**
+  - **oficial:** problema de prova da OBI (só o link; a solução e a explicação são deste projeto);
+  - **adaptada:** inspirada em uma questão oficial, com contexto e dados novos, indicando a original;
+  - **autoral:** criada do zero para este projeto.
 
-- Auxiliar alunos na preparação para a OBI 2026  
-- Ensinar lógica de programação e resolução de problemas  
-- Apresentar soluções claras e comentadas em Python  
-- Incentivar o estudo contínuo e o uso de boas práticas de programação  
+## Problemas disponíveis
 
----
+| Problema | Edição | Nível · Fase | Assuntos | Dificuldade |
+|---|---|---|---|---|
+| [Idade de Camila](problemas/programacao/2021-idade-de-camila/explicacao.md) | 2021 | P2 · F1 | condicionais, ordenação | 1/5 |
+| [Zero para cancelar](problemas/programacao/2021-zero-para-cancelar/explicacao.md) | 2021 | P2 · F1 | laços, pilha | 1/5 |
+| [Tempo de resposta](problemas/programacao/2021-tempo-de-resposta/explicacao.md) | 2021 | P2 · F1 | simulação, dicionários | 2/5 |
+| [Cifra da Nlogônia](problemas/programacao/2021-cifra-da-nlogonia/explicacao.md) | 2021 | P2 · F1 | strings | 2/5 |
+| [Média ou mediana](problemas/programacao/2021-media-ou-mediana/explicacao.md) | 2021 | P2 · F2 (A) | matemática | 2/5 |
+| [Passatempo](problemas/programacao/2021-passatempo/explicacao.md) | 2021 | P2 · F2 (A) | simulação, matrizes | 3/5 |
+| [Retângulo](problemas/programacao/2021-retangulo/explicacao.md) | 2021 | P2 · F2 (A) | somas de prefixo, geometria | 3/5 |
+| [Cálculo rápido](problemas/programacao/2021-calculo-rapido/explicacao.md) | 2021 | P2 · F2 (B) | força bruta | 1/5 |
+| [Lista palíndroma](problemas/programacao/2021-lista-palindroma/explicacao.md) | 2021 | P2 · F2 (B) | dois ponteiros, guloso | 3/5 |
+| [Poligrama](problemas/programacao/2021-poligrama/explicacao.md) | 2021 | P2 · F2 (B) | strings, divisores | 3/5 |
 
-## 🧠 Conteúdos Abordados
+Legenda: **P2** = Programação Nível 2; **F2 (A)** = Fase 2, Turno A. Vários
+problemas também caíram em outros níveis; isso está registrado no
+`problema.json` de cada um. A dificuldade é uma estimativa deste projeto, numa
+escala de 1 (introdutório) a 5 (avançado).
 
-- Entrada e saída de dados  
-- Estruturas condicionais  
-- Laços de repetição  
-- Vetores e strings  
-- Raciocínio lógico aplicado a problemas da OBI
-- E mais...
+## Sobre a OBI
 
----
+A OBI é organizada pela Sociedade Brasileira de Computação, com a Unicamp, e tem
+duas modalidades:
 
-## 🎥 Metodologia
+- **Iniciação:** problemas de lógica resolvidos com lápis e papel, sem computador,
+  para o Ensino Fundamental.
+- **Programação:** problemas resolvidos com programas, em vários níveis, do
+  Ensino Fundamental à graduação.
 
-O projeto utiliza diferentes formatos de ensino:
-- 📺 **Videoaulas no YouTube**
-- 🧑‍💻 **Códigos e resoluções disponíveis neste repositório**
+Pelo regulamento atual, as linguagens aceitas na Programação são **C, C++, Java
+e Python**. Regras, níveis, calendário e ementas mudam de um ano para outro:
+confira sempre o [site oficial](https://olimpiada.ic.unicamp.br/).
 
----
+## Como estudar com este material
 
-## 🐍 Linguagem Utilizada
+1. Leia o enunciado no caderno oficial (link no topo de cada explicação).
+2. Tente resolver **antes** de olhar a solução.
+3. Envie sua solução no [Pratique](https://olimpiada.ic.unicamp.br/pratique/),
+   que corrige automaticamente com os casos de teste oficiais.
+4. Só então compare com a explicação e a solução daqui.
 
-- **Python** (apesar de a OBI aceitar diferentes linguagens, como Java, C++, C e Javascript)
+## Estrutura do repositório
 
----
+```
+problemas/
+  programacao/
+    <ano>-<nome-do-problema>/
+      problema.json      metadados: origem, níveis, assuntos, dificuldade, links
+      explicacao.md      ideia, por que funciona, complexidade, erros comuns
+      solucoes/          solucao.py (Java e C++ em breve)
+```
 
-## 🤝 Contribuição
+## Materiais recomendados
 
-Este repositório é voltado para fins educacionais. Sugestões, melhorias e correções são bem-vindas!
+- [Pratique](https://olimpiada.ic.unicamp.br/pratique/): problemas oficiais com correção automática
+- [Ementas oficiais](https://olimpiada.ic.unicamp.br/prepare/ementas/): conteúdo esperado em cada nível
+- [Saci](https://olimpiada.ic.unicamp.br/saci): cursos introdutórios gratuitos da OBI
+- [Neps Academy](https://neps.academy/problems): plataforma de problemas de programação
+- [Comentários do NOIC](https://noic.com.br/materiais-informatica/comentario/obi-2021): soluções comentadas das provas
+- *Jogos de Lógica*, do Prof. Wellington Santos Martins: recomendado pela OBI para a Iniciação
 
----
+## Contribuindo
 
-## 📚 Referência
+Correções e sugestões são bem-vindas. Leia o [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Olimpíada Brasileira de Informática (OBI): [https://olimpiada.ic.unicamp.br/](https://olimpiada.ic.unicamp.br/)
+## Licença
 
----
-
-Projeto desenvolvido no **CEFSA** para apoio educacional e formação de novos talentos em programação 🚀
-
+- Código: [MIT](LICENSE)
+- Explicações e questões autorais: [CC BY 4.0](LICENSE-CONTENT.md)
+- Enunciados e materiais oficiais da OBI pertencem aos seus autores e não estão incluídos aqui.

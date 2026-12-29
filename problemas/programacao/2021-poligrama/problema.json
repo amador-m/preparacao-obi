@@ -1,0 +1,36 @@
+{
+  "id": "2021-poligrama",
+  "titulo": "Poligrama",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "poligrama",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "B",
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2bp2.pdf"
+    }
+  ],
+  "assuntos": [
+    "strings",
+    "divisores",
+    "forca-bruta"
+  ],
+  "dificuldade": 3,
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

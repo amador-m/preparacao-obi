@@ -1,0 +1,34 @@
+{
+  "id": "2021-media-ou-mediana",
+  "titulo": "Média ou mediana",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2021,
+  "nome_arquivo_oficial": "media",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 1,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f2p2.pdf"
+    }
+  ],
+  "assuntos": [
+    "matematica"
+  ],
+  "dificuldade": 2,
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Comentários NOIC da OBI 2021",
+      "url": "https://noic.com.br/materiais-informatica/comentario/obi-2021"
+    }
+  ]
+}

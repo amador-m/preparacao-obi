@@ -1,4 +1,7 @@
-# Exercício 2 Nível 2 Fase 1: Idade Camila
+# OBI 2021 · Programação Nível 2 · Fase 1 · Tarefa 1: Idade de Camila
+# Enunciado oficial: https://olimpiada.ic.unicamp.br/static/extras/obi2021/provas/ProvaOBI2021_f1p2.pdf
+# Explicação da ideia e da complexidade: ver explicacao.md nesta pasta
+
 # Cibele nasceu antes de Camila e Celeste nasceu depois de Camila
 
 N = [0,0,0] # inicializa a lista com 3 elementos

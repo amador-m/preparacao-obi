@@ -6,8 +6,10 @@
 #      problema.json.
 # Se qualquer passo falhar, o GitHub marca o commit/PR com um X vermelho.
 #
-# (A publicação no GitHub Pages entra no passo 6, como um segundo job que
-#  só roda no main e só depois que "verificar" passar.)
+# Job "publicar" (só no main):
+#   pega o site gerado pelo "verificar" e publica no GitHub Pages.
+#   "needs: verificar" garante que ele só roda se os testes passaram:
+#   uma solução quebrada nunca chega ao site.
 
 name: Testes e site
 
@@ -15,9 +17,16 @@ on:
   push:
   pull_request:
 
-# Permissão mínima: este job só precisa ler o repositório.
+# Permissão mínima por padrão: ler o repositório. O job "publicar" pede,
+# só para ele, as permissões extras que o GitHub Pages exige.
 permissions:
   contents: read
+
+# Se dois pushes no main chegarem quase juntos, só uma publicação roda por
+# vez (a mais nova espera a anterior terminar, sem cancelá-la no meio).
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verificar:
@@ -41,3 +50,27 @@ jobs:
 
       - name: Gerar o site (valida os problema.json)
         run: python scripts/gerar_site.py
+
+      # Empacota a pasta _site/ para o job "publicar". Só no main: em outros
+      # branches e em Pull Requests, o site é gerado (para validar) mas não sai daqui.
+      - name: Empacotar o site
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site/
+
+  publicar:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write      # publicar no GitHub Pages
+      id-token: write   # provar ao Pages que a publicação vem deste workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@v5

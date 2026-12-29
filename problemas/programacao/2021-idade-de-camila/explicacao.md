@@ -22,11 +22,17 @@ nasceu depois, ela é a mais nova (idade menor ou igual). Então a idade de
 Camila está entre as outras duas. Os sinais `<=` e `>=` cobrem o caso de
 gêmeas, em que duas ou três idades são iguais.
 
-## As duas soluções do arquivo
+## Duas formas de resolver
 
-1. **Comparações:** testa, para cada idade, se ela está entre as outras duas.
-2. **Ordenação:** `sort()` e pega `idades[1]`. É mais curta e menos sujeita a
-   erro, porque não depende de acertar todas as combinações de comparação.
+1. **Comparações** (a que o programa executa): testa, para cada idade, se ela
+   está entre as outras duas.
+2. **Ordenação** (no fim do arquivo, dentro de `"""..."""`, como alternativa
+   que não é executada): `sort()` e pega `idades[1]`. É mais curta e menos
+   sujeita a erro, porque não depende de acertar todas as combinações de
+   comparação.
+
+A versão com comparações foi conferida em todas as 884.736 combinações de
+idades permitidas pelo enunciado (de 5 a 100).
 
 ## Complexidade
 

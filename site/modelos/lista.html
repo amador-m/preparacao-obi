@@ -1,6 +1,21 @@
     <h1>Problemas</h1>
+
+    <!-- O formulário começa escondido (hidden) e só aparece quando o
+         JavaScript carrega: sem JS, ele não teria efeito. -->
+    <form class="filtros" id="filtros" role="search" aria-label="Filtrar problemas" hidden>
+      <div class="campo campo-busca">
+        <label for="f-busca">Buscar pelo nome</label>
+        <input type="search" id="f-busca" name="busca" placeholder="Ex.: retângulo" autocomplete="off">
+      </div>
+$filtros
+      <div class="campo campo-acao">
+        <button type="reset" class="botao-secundario">Limpar filtros</button>
+      </div>
+    </form>
+
     <p class="contagem" id="contagem" aria-live="polite">$total problemas</p>
-    <!-- Os filtros entram aqui no passo 4 (JavaScript). -->
+    <p class="sem-resultados" id="sem-resultados" hidden>Nenhum problema encontrado com esses filtros.</p>
+
     <ul class="lista-problemas" id="lista-problemas">
 $itens
     </ul>

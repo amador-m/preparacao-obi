@@ -21,6 +21,7 @@ import html
 import json
 import shutil
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from string import Template
@@ -289,23 +290,28 @@ def descrever_aparicao(ap: dict) -> str:
 
 
 def pagina(saida: Path, caminho: str, titulo: str, descricao: str, conteudo: str,
-           secao: str = "", com_codigo: bool = False) -> None:
+           secao: str = "", com_codigo: bool = False, com_js: bool = False) -> None:
     """Embrulha o conteúdo no modelo base e grava em _site/<caminho>/index.html.
 
     `raiz` é o caminho relativo até a raiz do site (ex.: "../../"). Usar
     caminhos relativos faz o site funcionar tanto em localhost quanto em
     amador-m.github.io/preparacao-obi/, sem configurar a URL base.
 
-    `secao` marca o item do menu da página atual (aria-current), e
-    `com_codigo` inclui o highlight.js só nas páginas que têm código.
+    `secao` marca o item do menu da página atual (aria-current).
+    `com_codigo` inclui o highlight.js (só nas páginas que têm código) e
+    `com_js` inclui o site.js (abas, copiar, filtros).
     """
     profundidade = len([p for p in caminho.split("/") if p])
     raiz = "../" * profundidade or "./"
     atual = ' aria-current="page"'
-    scripts = ""
+    # "defer": o navegador baixa o script em paralelo e só o executa depois
+    # de montar a página, na ordem em que aparecem (highlight.js antes).
+    scripts = []
     if com_codigo:
-        scripts = (f'<script src="{raiz}estatico/vendor/highlight/highlight.min.js" defer></script>\n'
-                   f'<script src="{raiz}estatico/js/site.js" defer></script>')
+        scripts.append(f'<script src="{raiz}estatico/vendor/highlight/highlight.min.js" defer></script>')
+    if com_codigo or com_js:
+        scripts.append(f'<script src="{raiz}estatico/js/site.js" defer></script>')
+    scripts = "\n".join(scripts)
     html_final = modelo("base.html").substitute(
         titulo=e(titulo),
         descricao=e(descricao),
@@ -369,6 +375,35 @@ def gerar_pagina_problema(saida: Path, p: Problema) -> None:
            secao="problemas", com_codigo=True)
 
 
+def campo_filtro(nome: str, rotulo: str, opcoes: list[tuple[str, str]]) -> str:
+    """Um <select> de filtro. A primeira opção (valor vazio) significa "qualquer"."""
+    itens = "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in opcoes)
+    return (f'      <div class="campo">\n'
+            f'        <label for="f-{nome}">{e(rotulo)}</label>\n'
+            f'        <select id="f-{nome}" name="{nome}"><option value="">Qualquer</option>{itens}</select>\n'
+            f'      </div>\n')
+
+
+def montar_filtros(problemas: list[Problema]) -> str:
+    """Só oferece opções que existem nos problemas cadastrados: não faz
+    sentido filtrar por "Sênior" se nenhum problema do Sênior existe."""
+    aparicoes = [ap for p in problemas for ap in p.dados["aparicoes"]]
+    niveis = [(n, NIVEIS[n]) for n in NIVEIS if any(ap["nivel"] == n for ap in aparicoes)]
+    fases = [(str(f), f"Fase {f}") for f in sorted({ap["fase"] for ap in aparicoes})]
+    usados = {a for p in problemas for a in p.dados["assuntos"]}
+    assuntos = sorted(((a, ASSUNTOS[a]) for a in usados), key=lambda par: normalizar_ordem(par[1]))
+    origens = [(o, ORIGENS[o]) for o in ORIGENS if any(p.dados["origem"] == o for p in problemas)]
+    difs = [(str(n), f"{n} de 5") for n in sorted({p.dados["dificuldade"] for p in problemas})]
+    return (campo_filtro("nivel", "Nível", niveis) + campo_filtro("fase", "Fase", fases)
+            + campo_filtro("assunto", "Assunto", assuntos) + campo_filtro("origem", "Origem", origens)
+            + campo_filtro("dificuldade", "Dificuldade", difs))
+
+
+def normalizar_ordem(texto: str) -> str:
+    """Ordena "Árvores" junto com "Arrays": remove acentos só para comparar."""
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn").lower()
+
+
 def gerar_lista(saida: Path, problemas: list[Problema]) -> None:
     """Página com todos os problemas.
 
@@ -395,9 +430,10 @@ def gerar_lista(saida: Path, problemas: list[Problema]) -> None:
             data_fases=e(fases),
             data_assuntos=e(" ".join(d["assuntos"])),
         ))
-    conteudo = modelo("lista.html").substitute(total=len(problemas), itens="".join(itens))
+    conteudo = modelo("lista.html").substitute(
+        total=len(problemas), itens="".join(itens), filtros=montar_filtros(problemas))
     pagina(saida, "problemas", "Problemas", "Lista de problemas da OBI com soluções comentadas.", conteudo,
-           secao="problemas")
+           secao="problemas", com_js=True)
 
 
 def gerar(saida: Path) -> int:

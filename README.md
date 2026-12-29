@@ -71,6 +71,18 @@ problemas/
       solucoes/          solucao.py (Java e C++ em breve)
 ```
 
+## Ver o site no seu computador
+
+O site é gerado a partir dos arquivos de `problemas/` por um script Python.
+
+```
+pip install -r requirements.txt
+python scripts/gerar_site.py
+python -m http.server -d _site
+```
+
+Depois, abra <http://localhost:8000>. A pasta `_site/` é gerada a cada execução e não vai para o Git.
+
 ## Materiais recomendados
 
 - [Pratique](https://olimpiada.ic.unicamp.br/pratique/): problemas oficiais com correção automática

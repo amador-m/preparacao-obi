@@ -54,6 +54,11 @@ Nomes de pastas e arquivos usam letras minúsculas, sem acentos e com hífen ent
 | `aparicoes[].nivel` | `pm` (Mirim), `pj` (Júnior), `p1`, `p2`, `ps` (Sênior); na Iniciação: `ij`, `i1`, `i2` |
 | `aparicoes[].turno` | `"A"`, `"B"` ou `null` quando a fase teve um turno só |
 | `dificuldade` | 1 a 5 (estimativa do projeto, veja a escala abaixo) |
+| `assuntos` | códigos cadastrados em `ASSUNTOS`, em `scripts/gerar_site.py` (um assunto novo precisa ser cadastrado lá) |
+| `inspirado_em` | obrigatório quando `origem` é `adaptada`: a questão que serviu de inspiração |
+
+Antes de enviar, rode `python scripts/gerar_site.py`. Se algum campo estiver
+errado, o script lista todos os erros e não gera o site.
 
 ### Escala de dificuldade
 

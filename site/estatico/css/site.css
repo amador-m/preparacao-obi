@@ -1,0 +1,7 @@
+/* Estilo provisório (passo 1). O visual definitivo entra no passo 3,
+   depois que a proposta visual for escolhida. */
+body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 0 auto; padding: 1rem; line-height: 1.6; }
+.pular { position: absolute; left: -9999px; }
+.pular:focus { left: 1rem; top: 1rem; }
+pre { overflow-x: auto; background: #f4f4f4; padding: 1rem; }
+.etiquetas { display: flex; gap: .5rem; list-style: none; padding: 0; flex-wrap: wrap; }

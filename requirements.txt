@@ -1,0 +1,3 @@
+# Dependências do gerador do site (scripts/gerar_site.py).
+# Versão fixada para que o build gere sempre o mesmo resultado.
+markdown==3.10.3

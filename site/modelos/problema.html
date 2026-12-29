@@ -1,0 +1,32 @@
+    <nav class="trilha" aria-label="Você está em">
+      <a href="../">Problemas</a> / <span aria-current="page">$titulo</span>
+    </nav>
+
+    <article class="problema">
+      <header>
+        <h1>$titulo</h1>
+        <p class="meta">OBI $edicao · <span class="selo selo-$origem_codigo">$origem</span> · Dificuldade $dificuldade/5</p>
+        <ul class="etiquetas" aria-label="Assuntos">$assuntos</ul>
+      </header>
+
+      <section aria-labelledby="onde-caiu">
+        <h2 id="onde-caiu">Onde caiu</h2>
+        <ul class="aparicoes">$aparicoes</ul>
+        <p class="aviso">Leia o enunciado no caderno oficial e tente resolver antes de continuar.</p>
+      </section>
+
+      <section class="explicacao" aria-labelledby="explicacao">
+        <h2 id="explicacao">Explicação</h2>
+$explicacao
+      </section>
+
+      <section aria-labelledby="solucoes">
+        <h2 id="solucoes">Solução</h2>
+        $solucoes
+      </section>
+
+      <section aria-labelledby="referencias">
+        <h2 id="referencias">Para praticar e ir além</h2>
+        <ul>$referencias</ul>
+      </section>
+    </article>

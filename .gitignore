@@ -13,8 +13,8 @@ target/
 *.o
 a.out
 
-# Site gerado pelo script de build
-site/dados/
+# Site gerado pelo script scripts/gerar_site.py
+_site/
 
 # IDEs e sistema operacional
 .idea/

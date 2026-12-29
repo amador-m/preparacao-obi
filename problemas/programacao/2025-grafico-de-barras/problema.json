@@ -1,0 +1,44 @@
+{
+  "id": "2025-grafico-de-barras",
+  "titulo": "Gráfico de Barras",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2025,
+  "nome_arquivo_oficial": "barras",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1p2.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "matrizes",
+    "lacos"
+  ],
+  "dificuldade": 2,
+  "complexidade": "O(H · N)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/gabaritos/2025f1p2_barras.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2025/fase1/programacao/"
+    }
+  ]
+}

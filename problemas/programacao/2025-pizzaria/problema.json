@@ -1,0 +1,43 @@
+{
+  "id": "2025-pizzaria",
+  "titulo": "Pizzaria",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2025,
+  "nome_arquivo_oficial": "pizzaria",
+  "aparicoes": [
+    {
+      "nivel": "p1",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 1,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1p1.pdf"
+    },
+    {
+      "nivel": "pj",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 1,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1pj.pdf"
+    }
+  ],
+  "assuntos": [
+    "matematica"
+  ],
+  "dificuldade": 1,
+  "complexidade": "O(1)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/gabaritos/2025f1pj_pizzaria.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p1/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2025/fase1/programacao/"
+    }
+  ]
+}

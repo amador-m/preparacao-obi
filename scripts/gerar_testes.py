@@ -1,4 +1,4 @@
-"""Gera os casos de teste (testes/NN.in e NN.out) dos 12 problemas de 2021.
+"""Gera os casos de teste (testes/NN.in e NN.out) dos problemas cadastrados.
 
 Uso (a partir da raiz do repositório):
 
@@ -472,7 +472,149 @@ def senha() -> None:
     gravar("2021-senha-da-vo-zinha", casos)
 
 
+
+# ===========================================================================
+# OBI 2025 · Fase 1
+# ===========================================================================
+
+# Pizzaria. Oráculo: monta a lista de fatias, uma a uma, e conta as que
+# sobram depois das duas reservadas. Restrições: 1 <= G, P <= 10.
+def pizzaria() -> None:
+    def oraculo(g, p):
+        fatias = ["grande"] * (8 * g) + ["pequena"] * (4 * p)
+        return len(fatias[2:])
+    pares = [(2, 3), (7, 4), (1, 2), (1, 1), (10, 10), (10, 1), (1, 10)]
+    r = random.Random(13)
+    pares += [(r.randint(1, 10), r.randint(1, 10)) for _ in range(3)]
+    assert [oraculo(*p) for p in pares[:3]] == [26, 70, 14], "exemplos oficiais"
+    gravar("2025-pizzaria", [(f"{g}\n{p}\n", f"{oraculo(g, p)}\n") for g, p in pares])
+
+
+# Café com Leite. Oráculo: o conjunto de volumes aceitos pelo cliente
+# (range) e a pergunta "o volume de leite está nele?".
+# Restrições: 100 <= C <= 500, 0 <= A <= B < C, 10 <= D <= 100.
+def cafe_com_leite() -> None:
+    def oraculo(a, b, c, d):
+        return "S" if (c - d) in range(a, b + 1) else "N"
+    casos = [(130, 150, 170, 30), (220, 230, 240, 30), (0, 200, 300, 45), (120, 120, 200, 80),
+             (90, 90, 100, 10), (0, 0, 100, 100), (0, 398, 500, 100), (401, 499, 500, 100)]
+    r = random.Random(14)
+    while len(casos) < 12:
+        c, d = r.randint(100, 500), r.randint(10, 100)
+        a = r.randint(0, c - 1); b = r.randint(a, c - 1)
+        casos.append((a, b, c, d))
+    assert all(100 <= c <= 500 and 0 <= a <= b < c and 10 <= d <= 100 for a, b, c, d in casos)
+    assert [oraculo(*x) for x in casos[:4]] == ["S", "N", "N", "S"], "exemplos oficiais"
+    gravar("2025-cafe-com-leite", [(f"{a}\n{b}\n{c}\n{d}\n", f"{oraculo(a, b, c, d)}\n") for a, b, c, d in casos])
+
+
+# Fila. Oráculos: força bruta O(N^2) (compara cada aluno com todos à
+# frente) para N pequeno; fórmula para N = 100.000 em filas com resposta
+# conhecida. Restrições: 1 <= N <= 100.000, 1 <= a_i <= 10^9.
+def fila() -> None:
+    def bruta(a):
+        return sum(1 for i in range(len(a)) if any(a[j] >= a[i] for j in range(i + 1, len(a))))
+    def caso(a, resposta):
+        return (f"{len(a)}\n{' '.join(map(str, a))}\n", f"{resposta}\n")
+    exemplos = [([200, 180, 190, 140, 160], 2), ([180, 180, 170, 150, 190], 4), ([150, 150], 1)]
+    assert all(bruta(a) == x for a, x in exemplos), "exemplos oficiais"
+    casos = [caso(a, bruta(a)) for a in ([7], [1, 2], [2, 1], [10 ** 9, 10 ** 9, 1], [3, 1, 2])]
+    r = random.Random(15)
+    for _ in range(4):
+        a = [r.randint(1, 6) for _ in range(r.randint(2, 40))]
+        casos.append(caso(a, bruta(a)))
+    n = 100_000
+    casos.append(caso(list(range(1, n + 1)), n - 1))       # crescente: todos menos o último escondidos
+    casos.append(caso(list(range(n, 0, -1)), 0))           # decrescente: todos visíveis
+    casos.append(caso([5] * n, n - 1))                      # todos iguais: só o último visível
+    gravar("2025-fila", casos)
+
+
+# Festa Junina. Oráculo: calcula explicitamente os DOIS roteiros e pega o
+# menor (a solução usa a fórmula 2 * (máximo - mínimo)).
+# Restrições: 0 <= E, S, L <= 1000, posições distintas.
+def festa_junina() -> None:
+    def oraculo(e, s, l):
+        return min(abs(e - s) + abs(s - l) + abs(l - e), abs(e - l) + abs(l - s) + abs(s - e))
+    trios = [(10, 5, 13), (4, 25, 17), (1000, 0, 500), (0, 1, 2), (2, 1, 0), (500, 0, 1000), (0, 1000, 999)]
+    r = random.Random(16)
+    while len(trios) < 11:
+        trios.append(tuple(r.sample(range(0, 1001), 3)))
+    assert all(len(set(t)) == 3 for t in trios)
+    assert [oraculo(*t) for t in trios[:3]] == [16, 42, 2000], "exemplos oficiais"
+    gravar("2025-festa-junina", [(f"{e}\n{s}\n{l}\n", f"{oraculo(e, s, l)}\n") for e, s, l in trios])
+
+
+# Dieta. Oráculo: definição direta (soma das calorias), escrita com uma
+# tabela de calorias por nutriente. Restrições: 1 <= N <= 30,
+# 1 <= M <= 300.000, 0 <= P, G, C <= 500 e o total não passa de M.
+def dieta() -> None:
+    caloria = {"proteina": 4, "gordura": 9, "carboidrato": 4}
+    def oraculo(m, refeicoes):
+        total = sum(caloria["proteina"] * p + caloria["gordura"] * g + caloria["carboidrato"] * c for p, g, c in refeicoes)
+        return m - total
+    def caso(m, refeicoes):
+        return (f"{len(refeicoes)} {m}\n" + "".join(f"{p} {g} {c}\n" for p, g, c in refeicoes), f"{oraculo(m, refeicoes)}\n")
+    assert oraculo(2000, [(65, 15, 20), (40, 20, 25), (50, 10, 35)]) == 655 and oraculo(3700, [(50, 300, 200)]) == 0
+    casos = [caso(1, [(0, 0, 0)]), caso(300_000, [(0, 0, 0)]),
+             caso(255_000, [(500, 500, 500)] * 30)]           # máximo de refeições e de gramas: exatamente 255.000
+    r = random.Random(17)
+    while len(casos) < 10:
+        refeicoes = [tuple(r.randint(0, 500) for _ in range(3)) for _ in range(r.randint(1, 30))]
+        total = sum(4 * p + 9 * g + 4 * c for p, g, c in refeicoes)
+        m = r.randint(total, 300_000) if total <= 300_000 else None
+        if m:
+            casos.append(caso(m, refeicoes))
+    gravar("2025-dieta", casos)
+
+
+# Cafeteria. Oráculo matemático: existe múltiplo de D em [C - B, C - A]?
+# (a solução testa todas as quantidades de doses). Os dois métodos também
+# são comparados em TODAS as entradas com C <= 200, para ganhar confiança.
+# Restrições: 100 <= C <= 500, 0 <= A <= B < C, 10 <= D <= 100.
+def cafeteria() -> None:
+    def oraculo(a, b, c, d):
+        menor_multiplo = -(-(c - b) // d) * d   # D * teto((C - B) / D)
+        return "S" if menor_multiplo <= c - a else "N"
+    def forca_bruta(a, b, c, d):
+        return "S" if any(a <= c - k * d <= b for k in range(c // d + 1)) else "N"
+    for c in range(100, 201, 7):
+        for d in range(10, 101, 3):
+            for a in range(0, c, 5):
+                for b in range(a, c, 5):
+                    assert oraculo(a, b, c, d) == forca_bruta(a, b, c, d), (a, b, c, d)
+    casos = [(130, 150, 200, 30), (200, 210, 250, 30), (120, 120, 295, 35), (0, 10, 500, 90),
+             (0, 0, 100, 10), (0, 0, 100, 30), (499, 499, 500, 100), (0, 499, 500, 100)]
+    r = random.Random(18)
+    while len(casos) < 14:
+        c, d = r.randint(100, 500), r.randint(10, 100)
+        a = r.randint(0, c - 1); b = r.randint(a, min(c - 1, a + r.choice([0, 5, 30])))
+        casos.append((a, b, c, d))
+    assert all(100 <= c <= 500 and 0 <= a <= b < c and 10 <= d <= 100 for a, b, c, d in casos)
+    assert [oraculo(*x) for x in casos[:4]] == ["S", "N", "S", "N"], "exemplos oficiais"
+    gravar("2025-cafeteria", [(f"{a}\n{b}\n{c}\n{d}\n", f"{oraculo(a, b, c, d)}\n") for a, b, c, d in casos])
+
+
+# Gráfico de Barras. Oráculo: monta a matriz coluna por coluna (cada barra
+# de baixo para cima) e depois a lê linha por linha, de cima para baixo.
+# Restrições: 1 <= N <= 100, 0 <= X_i <= 100, pelo menos um X_i > 0.
+def grafico_de_barras() -> None:
+    def oraculo(xs):
+        h = max(xs)
+        colunas = [["1"] * x + ["0"] * (h - x) for x in xs]       # índice 0 = base
+        return "".join(" ".join(col[linha] for col in colunas) + "\n" for linha in range(h - 1, -1, -1))
+    listas = [[4, 2, 5, 3], [1, 2, 1, 2, 1], [1, 2, 3, 4, 5, 6, 7, 8], [1], [0, 0, 3, 0], [100] * 100, [100] + [0] * 99]
+    r = random.Random(19)
+    while len(listas) < 10:
+        xs = [r.randint(0, 12) for _ in range(r.randint(1, 15))]
+        if max(xs) > 0:
+            listas.append(xs)
+    assert oraculo([1, 2, 1, 2, 1]) == "0 1 0 1 0\n1 1 1 1 1\n", "exemplo oficial"
+    gravar("2025-grafico-de-barras", [(f"{len(x)}\n{' '.join(map(str, x))}\n", oraculo(x)) for x in listas])
+
+
 if __name__ == "__main__":
     for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
-                  sanduiche, senha):
+                  sanduiche, senha,
+                  pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras):
         gerar()

@@ -1,0 +1,44 @@
+{
+  "id": "2025-dieta",
+  "titulo": "Dieta",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2025,
+  "nome_arquivo_oficial": "dieta",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1p2.pdf"
+    },
+    {
+      "nivel": "pj",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f1pj.pdf"
+    }
+  ],
+  "assuntos": [
+    "lacos",
+    "matematica"
+  ],
+  "dificuldade": 1,
+  "complexidade": "O(N)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/gabaritos/2025f1pj_dieta.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2025/fase1/programacao/"
+    }
+  ]
+}

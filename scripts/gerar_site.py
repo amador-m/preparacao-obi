@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 import sys
 import unicodedata
@@ -81,6 +82,7 @@ ASSUNTOS = {
     "somas-de-prefixo": "Somas de prefixo",
     "bitmask": "Máscaras de bits",
     "contagem": "Contagem",
+    "varredura": "Varredura",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)
@@ -180,6 +182,8 @@ def validar(dados: dict, pasta: Path) -> list[str]:
         elif not (pasta / caminho).is_file():
             erros.append(f"arquivo de solução não encontrado: {caminho}")
 
+    if "gabarito_oficial" in dados and not str(dados["gabarito_oficial"]).startswith("https://"):
+        erros.append("'gabarito_oficial' (opcional) deve ser um link https://")
     if "complexidade" in dados and not isinstance(dados["complexidade"], str):
         erros.append("'complexidade' (opcional) deve ser texto, ex.: \"O(N)\"")
 
@@ -209,6 +213,16 @@ def remover_cabecalho(texto_md: str) -> str:
     return "\n".join(linhas[i:])
 
 
+def ajustar_links(html_explicacao: str) -> str:
+    """Troca links entre explicações pelo endereço da página no site.
+
+    No GitHub, uma explicação aponta para outra como "../<id>/explicacao.md".
+    No site, cada problema vira a página "problemas/<id>/", então o link
+    passa a ser "../<id>/". Assim o mesmo Markdown funciona nos dois lugares.
+    """
+    return re.sub(r'href="\.\./([a-z0-9-]+)/explicacao\.md"', r'href="../\1/"', html_explicacao)
+
+
 def carregar_problemas() -> tuple[list[Problema], list[str]]:
     """Lê todos os problemas. Devolve (problemas válidos, mensagens de erro)."""
     problemas, erros = [], []
@@ -236,7 +250,7 @@ def carregar_problemas() -> tuple[list[Problema], list[str]]:
 
         problema = Problema(pasta=pasta, dados=dados)
         texto = (pasta / "explicacao.md").read_text(encoding="utf-8")
-        problema.explicacao_html = conversor.reset().convert(remover_cabecalho(texto))
+        problema.explicacao_html = ajustar_links(conversor.reset().convert(remover_cabecalho(texto)))
         for linguagem in LINGUAGENS:  # ordem fixa das abas: Python, Java, C++
             if linguagem in dados["solucoes"]:
                 codigo = (pasta / dados["solucoes"][linguagem]).read_text(encoding="utf-8")

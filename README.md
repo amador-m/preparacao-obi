@@ -24,6 +24,13 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 
 | Problema | Edição | Nível · Fase | Assuntos | Dificuldade |
 |---|---|---|---|---|
+| [Pizzaria](problemas/programacao/2025-pizzaria/explicacao.md) | 2025 | P1 · F1 | matemática | 1/5 |
+| [Café com Leite](problemas/programacao/2025-cafe-com-leite/explicacao.md) | 2025 | P1 · F1 | condicionais | 1/5 |
+| [Fila](problemas/programacao/2025-fila/explicacao.md) | 2025 | P1 · F1 | laços, varredura | 2/5 |
+| [Festa Junina](problemas/programacao/2025-festa-junina/explicacao.md) | 2025 | P2 · F1 | matemática | 1/5 |
+| [Dieta](problemas/programacao/2025-dieta/explicacao.md) | 2025 | P2 · F1 | laços, matemática | 1/5 |
+| [Cafeteria](problemas/programacao/2025-cafeteria/explicacao.md) | 2025 | P2 · F1 | força bruta, matemática | 2/5 |
+| [Gráfico de Barras](problemas/programacao/2025-grafico-de-barras/explicacao.md) | 2025 | P2 · F1 | matrizes, laços | 2/5 |
 | [Idade de Camila](problemas/programacao/2021-idade-de-camila/explicacao.md) | 2021 | P2 · F1 | condicionais, ordenação | 1/5 |
 | [Zero para cancelar](problemas/programacao/2021-zero-para-cancelar/explicacao.md) | 2021 | P2 · F1 | laços, pilha | 1/5 |
 | [Tempo de resposta](problemas/programacao/2021-tempo-de-resposta/explicacao.md) | 2021 | P2 · F1 | simulação, dicionários | 2/5 |
@@ -37,7 +44,7 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 | [Poligrama](problemas/programacao/2021-poligrama/explicacao.md) | 2021 | P2 · F2 (B) | strings, divisores | 3/5 |
 | [Senha da Vó Zinha](problemas/programacao/2021-senha-da-vo-zinha/explicacao.md) | 2021 | P2 · F2 (B) | strings, contagem | 3/5 |
 
-Legenda: **P2** = Programação Nível 2; **F2 (A)** = Fase 2, Turno A. Vários
+Legenda: **P1** e **P2** = Programação Nível 1 e Nível 2; **F2 (A)** = Fase 2, Turno A. Vários
 problemas também caíram em outros níveis; isso está registrado no
 `problema.json` de cada um. A dificuldade é uma estimativa deste projeto, numa
 escala de 1 (introdutório) a 5 (avançado).

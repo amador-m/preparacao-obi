@@ -16,6 +16,10 @@ a.out
 # Site gerado pelo script scripts/gerar_site.py
 _site/
 
+# Casos de teste oficiais baixados por scripts/verificar_oficiais.py
+# (material da OBI: usado só para conferência local, não é redistribuído)
+.oficiais/
+
 # IDEs e sistema operacional
 .idea/
 .vscode/

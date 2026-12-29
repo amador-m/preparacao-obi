@@ -177,6 +177,9 @@ def validar(dados: dict, pasta: Path) -> list[str]:
         elif not (pasta / caminho).is_file():
             erros.append(f"arquivo de solução não encontrado: {caminho}")
 
+    if "complexidade" in dados and not isinstance(dados["complexidade"], str):
+        erros.append("'complexidade' (opcional) deve ser texto, ex.: \"O(N)\"")
+
     if not (pasta / "explicacao.md").is_file():
         erros.append("arquivo explicacao.md não encontrado")
 
@@ -206,7 +209,13 @@ def remover_cabecalho(texto_md: str) -> str:
 def carregar_problemas() -> tuple[list[Problema], list[str]]:
     """Lê todos os problemas. Devolve (problemas válidos, mensagens de erro)."""
     problemas, erros = [], []
-    conversor = markdown.Markdown(extensions=["tables", "fenced_code"])
+    # toc com baselevel=2: "# " vira <h2>, "## " vira <h3>... Como a página já
+    # tem <h2>Explicação</h2>, os títulos do Markdown ficam um nível abaixo,
+    # mantendo a hierarquia correta. O toc também dá um id a cada título.
+    conversor = markdown.Markdown(
+        extensions=["tables", "fenced_code", "toc"],
+        extension_configs={"toc": {"baselevel": 2}},
+    )
 
     for arquivo_json in sorted(PASTA_PROBLEMAS.glob("*/*/problema.json")):
         pasta = arquivo_json.parent
@@ -255,6 +264,23 @@ def modelo(nome: str) -> Template:
     return Template((PASTA_MODELOS / nome).read_text(encoding="utf-8"))
 
 
+NIVEIS_CURTOS = {"pm": "Mirim", "pj": "Júnior", "p1": "Nível 1", "p2": "Nível 2", "ps": "Sênior",
+                 "ij": "Iniciação Júnior", "i1": "Iniciação 1", "i2": "Iniciação 2"}
+
+
+def descrever_curto(ap: dict) -> str:
+    """Versão curta, usada nos cartões da lista: "Nível 2 · Fase 2, Turno B"."""
+    texto = f"{NIVEIS_CURTOS[ap['nivel']]} · Fase {ap['fase']}"
+    return texto + (f", Turno {ap['turno']}" if ap["turno"] else "")
+
+
+def ordem_na_prova(p: Problema) -> tuple:
+    """Chave de ordenação: edição mais recente primeiro; dentro dela, na
+    ordem em que os problemas aparecem na prova (fase, turno, tarefa)."""
+    ap = p.dados["aparicoes"][0] if p.dados["aparicoes"] else {}
+    return (-p.dados["edicao"], ap.get("fase", 9), ap.get("turno") or "", ap.get("tarefa", 99), p.dados["titulo"])
+
+
 def descrever_aparicao(ap: dict) -> str:
     texto = f"{NIVEIS[ap['nivel']]} · Fase {ap['fase']}"
     if ap["turno"]:
@@ -262,24 +288,43 @@ def descrever_aparicao(ap: dict) -> str:
     return texto + f" · Tarefa {ap['tarefa']}"
 
 
-def pagina(saida: Path, caminho: str, titulo: str, descricao: str, conteudo: str) -> None:
+def pagina(saida: Path, caminho: str, titulo: str, descricao: str, conteudo: str,
+           secao: str = "", com_codigo: bool = False) -> None:
     """Embrulha o conteúdo no modelo base e grava em _site/<caminho>/index.html.
 
     `raiz` é o caminho relativo até a raiz do site (ex.: "../../"). Usar
     caminhos relativos faz o site funcionar tanto em localhost quanto em
     amador-m.github.io/preparacao-obi/, sem configurar a URL base.
+
+    `secao` marca o item do menu da página atual (aria-current), e
+    `com_codigo` inclui o highlight.js só nas páginas que têm código.
     """
     profundidade = len([p for p in caminho.split("/") if p])
     raiz = "../" * profundidade or "./"
+    atual = ' aria-current="page"'
+    scripts = ""
+    if com_codigo:
+        scripts = (f'<script src="{raiz}estatico/vendor/highlight/highlight.min.js" defer></script>\n'
+                   f'<script src="{raiz}estatico/js/site.js" defer></script>')
     html_final = modelo("base.html").substitute(
         titulo=e(titulo),
         descricao=e(descricao),
         raiz=raiz,
         conteudo=conteudo,
+        nav_problemas=atual if secao == "problemas" else "",
+        nav_sobre=atual if secao == "sobre" else "",
+        scripts=scripts,
     )
     destino = saida / caminho / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html_final, encoding="utf-8")
+
+
+def barra_dificuldade(n: int) -> str:
+    """5 segmentos, os n primeiros preenchidos. role="img" + aria-label faz o
+    leitor de tela anunciar "Dificuldade 3 de 5" em vez de ler 5 elementos vazios."""
+    segmentos = "".join('<i class="cheio"></i>' if i < n else "<i></i>" for i in range(5))
+    return f'<span class="barra" role="img" aria-label="Dificuldade {n} de 5">{segmentos}</span>'
 
 
 def etiquetas_assuntos(assuntos: list[str]) -> str:
@@ -309,7 +354,10 @@ def gerar_pagina_problema(saida: Path, p: Problema) -> None:
         origem_codigo=e(d["origem"]),
         origem=e(ORIGENS[d["origem"]]),
         edicao=e(d["edicao"]),
-        dificuldade=d["dificuldade"],
+        barra=barra_dificuldade(d["dificuldade"]),
+        complexidade=(f'<dt>Complexidade</dt><dd><code>{e(d["complexidade"])}</code></dd>'
+                      if d.get("complexidade") else ""),
+        linguagens=e(", ".join(LINGUAGENS[lang][0] for lang, _ in p.solucoes)),
         assuntos=etiquetas_assuntos(d["assuntos"]),
         aparicoes=aparicoes,
         explicacao=p.explicacao_html,
@@ -317,7 +365,8 @@ def gerar_pagina_problema(saida: Path, p: Problema) -> None:
         referencias=referencias,
     )
     descricao = f"OBI {d['edicao']}: {d['titulo']}. Explicação e solução comentada."
-    pagina(saida, f"problemas/{p.id}", f"{d['titulo']} (OBI {d['edicao']})", descricao, conteudo)
+    pagina(saida, f"problemas/{p.id}", f"{d['titulo']} (OBI {d['edicao']})", descricao, conteudo,
+           secao="problemas", com_codigo=True)
 
 
 def gerar_lista(saida: Path, problemas: list[Problema]) -> None:
@@ -327,11 +376,11 @@ def gerar_lista(saida: Path, problemas: list[Problema]) -> None:
     JavaScript (passo 4). Sem JavaScript, a lista aparece completa.
     """
     itens = []
-    for p in sorted(problemas, key=lambda p: (-p.dados["edicao"], p.dados["titulo"])):
+    for p in sorted(problemas, key=ordem_na_prova):
         d = p.dados
         niveis = " ".join(sorted({ap["nivel"] for ap in d["aparicoes"]}))
         fases = " ".join(sorted({str(ap["fase"]) for ap in d["aparicoes"]}))
-        primeira = descrever_aparicao(d["aparicoes"][0]) if d["aparicoes"] else ""
+        primeira = descrever_curto(d["aparicoes"][0]) if d["aparicoes"] else ""
         itens.append(modelo("item_lista.html").substitute(
             id=e(p.id),
             titulo=e(d["titulo"]),
@@ -340,13 +389,15 @@ def gerar_lista(saida: Path, problemas: list[Problema]) -> None:
             origem=e(ORIGENS[d["origem"]]),
             onde=e(primeira),
             dificuldade=d["dificuldade"],
+            barra=barra_dificuldade(d["dificuldade"]),
             assuntos=etiquetas_assuntos(d["assuntos"]),
             data_niveis=e(niveis),
             data_fases=e(fases),
             data_assuntos=e(" ".join(d["assuntos"])),
         ))
     conteudo = modelo("lista.html").substitute(total=len(problemas), itens="".join(itens))
-    pagina(saida, "problemas", "Problemas", "Lista de problemas da OBI com soluções comentadas.", conteudo)
+    pagina(saida, "problemas", "Problemas", "Lista de problemas da OBI com soluções comentadas.", conteudo,
+           secao="problemas")
 
 
 def gerar(saida: Path) -> int:
@@ -374,7 +425,7 @@ def gerar(saida: Path) -> int:
     pagina(saida, "", "Preparação OBI", "Material aberto de estudo para a Olimpíada Brasileira de Informática.",
            modelo("inicio.html").substitute(total=len(problemas)))
     pagina(saida, "sobre", "Sobre", "Sobre o projeto, licenças e materiais recomendados.",
-           modelo("sobre.html").substitute())
+           modelo("sobre.html").substitute(), secao="sobre")
 
     print(f"Site gerado em {saida} ({len(problemas)} problemas).")
     return 0

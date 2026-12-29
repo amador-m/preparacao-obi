@@ -1,7 +1,258 @@
-/* Estilo provisório (passo 1). O visual definitivo entra no passo 3,
-   depois que a proposta visual for escolhida. */
-body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 0 auto; padding: 1rem; line-height: 1.6; }
-.pular { position: absolute; left: -9999px; }
-.pular:focus { left: 1rem; top: 1rem; }
-pre { overflow-x: auto; background: #f4f4f4; padding: 1rem; }
-.etiquetas { display: flex; gap: .5rem; list-style: none; padding: 0; flex-wrap: wrap; }
+/* ==========================================================================
+   Preparação OBI · folha de estilo principal
+   Base visual da proposta A (documentação técnica) com elementos da C
+   (coluna de resumo, barra de dificuldade, marcador nos títulos, abas).
+
+   Organização:
+     1. Variáveis (cores, espaçamentos) e modo escuro
+     2. Base (elementos HTML)
+     3. Estrutura (topo, conteúdo, rodapé)
+     4. Componentes (selos, etiquetas, barra, cartões, abas, código)
+     5. Páginas (início, lista, problema)
+     6. Destaque de sintaxe (classes do highlight.js)
+   ========================================================================== */
+
+/* 1. Variáveis ------------------------------------------------------------
+   Todas as cores ficam aqui. Para mudar a identidade visual, basta mexer
+   neste bloco. Os pares texto/fundo foram conferidos para contraste
+   mínimo de 4,5:1 (WCAG AA). */
+:root {
+  color-scheme: light dark; /* avisa o navegador: barras de rolagem e formulários seguem o tema */
+
+  --fundo: #ffffff;
+  --fundo-suave: #f6f8fa;
+  --texto: #1f2328;
+  --texto-suave: #59636e;
+  --borda: #d1d9e0;
+  --destaque: #1f5fd1;
+  --destaque-fundo: #e8f0fe;
+  --foco: #1f5fd1;
+
+  /* cor de cada origem de questão */
+  --oficial: #1f5fd1;  --oficial-fundo: #e8f0fe;
+  --adaptada: #8a4b00; --adaptada-fundo: #fff1dc;
+  --autoral: #116329;  --autoral-fundo: #dcf5e3;
+
+  /* código */
+  --codigo-fundo: #f6f8fa;
+  --sx-palavra: #cf222e;
+  --sx-funcao: #8250df;
+  --sx-numero: #0550ae;
+  --sx-texto: #0a3069;
+  --sx-comentario: #59636e;
+
+  --raio: 8px;
+  --largura: 72rem;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --fonte-codigo: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+/* Modo escuro automático: segue a configuração do sistema do estudante. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0d1117;
+    --fundo-suave: #151b23;
+    --texto: #e6edf3;
+    --texto-suave: #9198a1;
+    --borda: #30363d;
+    --destaque: #4493f8;
+    --destaque-fundo: #132339;
+    --foco: #4493f8;
+
+    --oficial: #4493f8;  --oficial-fundo: #132339;
+    --adaptada: #f0b35c; --adaptada-fundo: #2e2312;
+    --autoral: #56d364;  --autoral-fundo: #12291a;
+
+    --codigo-fundo: #151b23;
+    --sx-palavra: #ff7b72;
+    --sx-funcao: #d2a8ff;
+    --sx-numero: #79c0ff;
+    --sx-texto: #a5d6ff;
+    --sx-comentario: #9198a1;
+  }
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%; /* impede o iOS de aumentar o texto sozinho ao girar a tela */
+}
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); margin: .25rem 0 .5rem; letter-spacing: -.01em; }
+h2 { font-size: 1.3rem; margin: 2.25rem 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+
+a { color: var(--destaque); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Foco visível para quem navega pelo teclado. :focus-visible não mostra o
+   contorno em cliques de mouse, só quando o teclado é usado. */
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 2px; }
+
+code { font-family: var(--fonte-codigo); font-size: .9em; background: var(--fundo-suave); padding: .1em .35em; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: .875rem; }
+
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { border: 1px solid var(--borda); padding: .5rem .75rem; text-align: left; vertical-align: top; }
+th { background: var(--fundo-suave); }
+
+blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--borda); color: var(--texto-suave); }
+
+/* Respeita quem pediu ao sistema para reduzir animações. */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* 3. Estrutura ------------------------------------------------------------- */
+.pular {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--destaque); color: #fff; padding: .5rem 1rem; border-radius: var(--raio);
+}
+.pular:focus { top: 1rem; }
+
+.topo {
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo);
+}
+.topo-interno {
+  max-width: var(--largura); margin: 0 auto; padding: .85rem 1.25rem;
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between;
+}
+.marca { font-weight: 700; font-size: 1.1rem; color: var(--texto); text-decoration: none; }
+.marca span { color: var(--destaque); }
+.topo nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.topo nav a { color: var(--texto-suave); text-decoration: none; font-weight: 500; }
+.topo nav a:hover, .topo nav a[aria-current="page"] { color: var(--texto); }
+
+main { max-width: var(--largura); margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+.rodape { border-top: 1px solid var(--borda); color: var(--texto-suave); font-size: .875rem; }
+.rodape-interno { max-width: var(--largura); margin: 0 auto; padding: 1.25rem; }
+.rodape p { margin: .25rem 0; }
+
+/* 4. Componentes ----------------------------------------------------------- */
+
+/* Selo de origem (Oficial / Adaptada / Autoral) */
+.selo {
+  display: inline-block; font-size: .78rem; font-weight: 600; line-height: 1.5;
+  padding: .05rem .6rem; border-radius: 999px; white-space: nowrap;
+}
+.selo-oficial  { color: var(--oficial);  background: var(--oficial-fundo); }
+.selo-adaptada { color: var(--adaptada); background: var(--adaptada-fundo); }
+.selo-autoral  { color: var(--autoral);  background: var(--autoral-fundo); }
+
+/* Etiquetas de assunto */
+.etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .5rem 0 0; }
+.etiqueta {
+  font-size: .8rem; padding: .1rem .6rem; border: 1px solid var(--borda);
+  border-radius: 6px; color: var(--texto-suave); background: var(--fundo);
+}
+
+/* Barra de dificuldade (vinda da proposta C): 5 segmentos, os primeiros N preenchidos.
+   O texto "3 de 5" fica no aria-label para leitores de tela. */
+.barra { display: inline-flex; gap: 3px; vertical-align: middle; }
+.barra i { width: 18px; height: 8px; border-radius: 2px; background: var(--borda); }
+.barra i.cheio { background: var(--destaque); }
+
+.botao {
+  display: inline-block; background: var(--destaque); color: #fff; font-weight: 600;
+  padding: .6rem 1.2rem; border-radius: var(--raio); text-decoration: none;
+}
+.botao:hover { filter: brightness(1.1); }
+@media (prefers-color-scheme: dark) { .botao { color: #0d1117; } }
+
+.aviso {
+  border-left: 4px solid var(--destaque); background: var(--destaque-fundo);
+  padding: .75rem 1rem; border-radius: 0 var(--raio) var(--raio) 0; margin: 1rem 0;
+}
+
+/* Títulos de seção com marcador lateral (vindo da proposta C) */
+.secao > h2 { display: flex; align-items: center; gap: .6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--borda); }
+.secao > h2::before { content: ""; flex: none; width: 4px; height: 1.1em; border-radius: 2px; background: var(--destaque); }
+
+/* Blocos de código */
+pre {
+  background: var(--codigo-fundo); border: 1px solid var(--borda); border-radius: var(--raio);
+  padding: 1rem; overflow-x: auto; line-height: 1.55; margin: 0;
+  tab-size: 4;
+}
+
+/* Soluções: sem JavaScript, as linguagens aparecem uma embaixo da outra.
+   Com JavaScript (passo 4), viram abas. */
+.solucao { margin-top: 1rem; }
+.solucao h3 { margin: 0 0 .5rem; font-size: .95rem; color: var(--texto-suave); }
+
+/* 5. Páginas --------------------------------------------------------------- */
+
+/* Início */
+.apresentacao { padding: 2rem 0 1rem; max-width: 44rem; }
+.apresentacao p { font-size: 1.1rem; color: var(--texto-suave); }
+.passos { padding-left: 1.25rem; }
+.passos li { margin: .4rem 0; }
+.origens { display: grid; grid-template-columns: max-content 1fr; gap: .75rem 1rem; align-items: baseline; }
+.origens dd { margin: 0; }
+
+/* Lista de problemas: cartões em grade que se ajusta à largura da tela */
+.contagem { color: var(--texto-suave); margin: 0 0 1rem; }
+.lista-problemas {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+.item-problema {
+  border: 1px solid var(--borda); border-radius: var(--raio); padding: 1rem 1.25rem;
+  background: var(--fundo); display: flex; flex-direction: column; gap: .35rem;
+}
+.item-problema:hover { border-color: var(--destaque); }
+.item-problema h2 { font-size: 1.1rem; margin: 0; }
+.item-problema h2 a { color: var(--texto); text-decoration: none; }
+.item-problema h2 a:hover { color: var(--destaque); text-decoration: underline; }
+.item-problema .meta { margin: 0; font-size: .875rem; color: var(--texto-suave); }
+.item-problema .rodape-cartao { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: auto; padding-top: .35rem; font-size: .85rem; color: var(--texto-suave); }
+
+/* Página do problema: conteúdo + coluna de resumo (proposta C).
+   No celular, o resumo aparece logo abaixo do título; a partir de 60rem,
+   ele vai para a direita e acompanha a rolagem (position: sticky). */
+.trilha { font-size: .9rem; color: var(--texto-suave); margin-bottom: .5rem; }
+.problema { display: grid; gap: 0 2.5rem; grid-template-columns: minmax(0, 1fr); }
+.problema-cabecalho .meta { color: var(--texto-suave); margin: 0; }
+.resumo {
+  border: 1px solid var(--borda); border-radius: var(--raio); background: var(--fundo-suave);
+  padding: 1rem 1.25rem; margin: 1.25rem 0 0; font-size: .9rem;
+}
+.resumo dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; align-items: center; }
+.resumo dt { color: var(--texto-suave); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.resumo dd { margin: 0; }
+.resumo .botao { margin-top: 1rem; width: 100%; text-align: center; }
+
+@media (min-width: 60rem) {
+  .problema { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .problema-cabecalho, .problema-corpo { grid-column: 1; }
+  .resumo {
+    grid-column: 2; grid-row: 1 / span 2; align-self: start;
+    position: sticky; top: 1rem; margin-top: .75rem;
+  }
+  .resumo dl { grid-template-columns: 1fr; gap: .15rem; }
+  .resumo dd { margin-bottom: .6rem; }
+}
+
+.explicacao { max-width: 46rem; }
+.aparicoes { padding-left: 1.25rem; }
+
+/* 6. Destaque de sintaxe ----------------------------------------------------
+   Em vez de carregar um tema pronto do highlight.js (um para claro e outro
+   para escuro), usamos as classes que ele gera (hljs-*) com as nossas
+   variáveis. Assim o código troca de cor junto com o modo escuro. */
+.hljs-keyword, .hljs-literal, .hljs-meta .hljs-keyword, .hljs-type { color: var(--sx-palavra); }
+.hljs-built_in, .hljs-title, .hljs-title.function_ { color: var(--sx-funcao); }
+.hljs-number { color: var(--sx-numero); }
+.hljs-string, .hljs-meta .hljs-string { color: var(--sx-texto); }
+.hljs-comment { color: var(--sx-comentario); font-style: italic; }
+.hljs-meta { color: var(--sx-comentario); }

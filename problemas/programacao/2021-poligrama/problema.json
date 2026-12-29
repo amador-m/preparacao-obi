@@ -20,6 +20,7 @@
     "forca-bruta"
   ],
   "dificuldade": 3,
+  "complexidade": "O(d(N) · N log N)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

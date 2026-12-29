@@ -26,6 +26,7 @@
     "matematica"
   ],
   "dificuldade": 1,
+  "complexidade": "O((B − A + 1) · dígitos)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

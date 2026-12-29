@@ -5,27 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$titulo · Preparação OBI</title>
   <meta name="description" content="$descricao">
+  <link rel="icon" href="${raiz}estatico/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${raiz}estatico/css/site.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <a class="marca" href="${raiz}">Preparação OBI</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="${raiz}problemas/">Problemas</a></li>
-        <li><a href="${raiz}sobre/">Sobre</a></li>
-      </ul>
-    </nav>
+    <div class="topo-interno">
+      <a class="marca" href="${raiz}">Preparação <span>OBI</span></a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="${raiz}problemas/"$nav_problemas>Problemas</a></li>
+          <li><a href="${raiz}sobre/"$nav_sobre>Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
   <main id="conteudo">
 $conteudo
   </main>
   <footer class="rodape">
-    <p>Projeto independente e educacional, sem vínculo oficial com a OBI.
-      Enunciados oficiais em <a href="https://olimpiada.ic.unicamp.br/" rel="noopener">olimpiada.ic.unicamp.br</a>.</p>
-    <p>Código sob licença MIT · Conteúdo autoral sob CC BY 4.0 ·
-      <a href="https://github.com/amador-m/preparacao-obi" rel="noopener">Repositório no GitHub</a></p>
+    <div class="rodape-interno">
+      <p>Projeto independente e educacional, sem vínculo oficial com a OBI.
+        Enunciados oficiais em <a href="https://olimpiada.ic.unicamp.br/" rel="noopener">olimpiada.ic.unicamp.br</a>.</p>
+      <p>Código sob licença MIT · Conteúdo autoral sob CC BY 4.0 ·
+        <a href="https://github.com/amador-m/preparacao-obi" rel="noopener">Repositório no GitHub</a></p>
+    </div>
   </footer>
+$scripts
 </body>
 </html>

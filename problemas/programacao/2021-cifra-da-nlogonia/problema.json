@@ -18,6 +18,7 @@
     "strings"
   ],
   "dificuldade": 2,
+  "complexidade": "O(|palavra| · |alfabeto|)",
   "solucoes": {
     "python": "solucoes/solucao.py"
   },

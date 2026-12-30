@@ -31,6 +31,10 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 | [Dieta](problemas/programacao/2025-dieta/explicacao.md) | 2025 | P2 · F1 | laços, matemática | 1/5 |
 | [Cafeteria](problemas/programacao/2025-cafeteria/explicacao.md) | 2025 | P2 · F1 | força bruta, matemática | 2/5 |
 | [Gráfico de Barras](problemas/programacao/2025-grafico-de-barras/explicacao.md) | 2025 | P2 · F1 | matrizes, laços | 2/5 |
+| [Ogro](problemas/programacao/2024-ogro/explicacao.md) | 2024 | P2 · F1 | condicionais | 1/5 |
+| [Relógio](problemas/programacao/2024-relogio/explicacao.md) | 2024 | P2 · F1 | matemática | 2/5 |
+| [Concurso](problemas/programacao/2024-concurso/explicacao.md) | 2024 | P2 · F1 | ordenação | 2/5 |
+| [Jogo da Vida](problemas/programacao/2024-jogo-da-vida/explicacao.md) | 2024 | P2 · F1 | simulação, matrizes | 2/5 |
 | [Idade de Camila](problemas/programacao/2021-idade-de-camila/explicacao.md) | 2021 | P2 · F1 | condicionais, ordenação | 1/5 |
 | [Zero para cancelar](problemas/programacao/2021-zero-para-cancelar/explicacao.md) | 2021 | P2 · F1 | laços, pilha | 1/5 |
 | [Tempo de resposta](problemas/programacao/2021-tempo-de-resposta/explicacao.md) | 2021 | P2 · F1 | simulação, dicionários | 2/5 |

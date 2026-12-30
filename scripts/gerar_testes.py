@@ -613,8 +613,90 @@ def grafico_de_barras() -> None:
     gravar("2025-grafico-de-barras", [(f"{len(x)}\n{' '.join(map(str, x))}\n", oraculo(x)) for x in listas])
 
 
+
+# ===========================================================================
+# OBI 2024 · Fase 1
+# ===========================================================================
+
+# Ogro. Oráculo: tabela com TODAS as 30 entradas válidas, montada pela regra
+# do enunciado; os testes usam todas. Restrições: 0 <= E, D <= 5, E != D.
+def ogro() -> None:
+    tabela = {(e, d): (e + d if e > d else 2 * (d - e)) for e in range(6) for d in range(6) if e != d}
+    assert tabela[(1, 0)] == 1 and tabela[(2, 5)] == 6, "exemplos oficiais"
+    gravar("2024-ogro", [(f"{e}\n{d}\n", f"{r}\n") for (e, d), r in sorted(tabela.items())])
+
+
+# Relógio. Oráculo: a biblioteca datetime do Python soma o atraso a uma data
+# qualquer (a solução faz a conta em segundos com % 86400).
+# Restrições: 0 <= H <= 23, 0 <= M, S <= 59, 0 <= T <= 10^9.
+def relogio() -> None:
+    from datetime import datetime, timedelta
+    def oraculo(h, m, s, t):
+        novo = datetime(2000, 1, 1, h, m, s) + timedelta(seconds=t)
+        return f"{novo.hour}\n{novo.minute}\n{novo.second}\n"
+    casos = [(3, 14, 15, 1), (11, 59, 59, 1), (20, 24, 0, 2024), (1, 0, 1, 99101),
+             (0, 0, 0, 0), (23, 59, 59, 1), (23, 59, 59, 10 ** 9), (0, 0, 0, 86400), (12, 30, 45, 86399)]
+    r = random.Random(20)
+    casos += [(r.randint(0, 23), r.randint(0, 59), r.randint(0, 59), r.randint(0, 10 ** 9)) for _ in range(3)]
+    assert oraculo(20, 24, 0, 2024) == "20\n57\n44\n" and oraculo(1, 0, 1, 99101) == "4\n31\n42\n", "exemplos oficiais"
+    gravar("2024-relogio", [(f"{h}\n{m}\n{s}\n{t}\n", oraculo(h, m, s, t)) for h, m, s, t in casos])
+
+
+# Concurso. Oráculo: a definição do enunciado, testando todos os cortes
+# possíveis (1 a 100) e pegando o maior que aprova pelo menos K.
+# Restrições: 1 <= K <= N <= 500, 1 <= A_i <= 100.
+def concurso() -> None:
+    def oraculo(k, notas):
+        return max(c for c in range(1, 101) if sum(1 for a in notas if a >= c) >= k)
+    def caso(k, notas):
+        return (f"{len(notas)} {k}\n{' '.join(map(str, notas))}\n", f"{oraculo(k, notas)}\n")
+    exemplos = [(1, [92, 83, 98], 98), (2, [1, 2, 3, 4], 3), (3, [20, 20, 10, 20, 30], 20), (5, [1, 2, 2, 1, 2, 2, 1, 1, 1, 1], 1)]
+    assert all(oraculo(k, n) == x for k, n, x in exemplos), "exemplos oficiais"
+    casos = [caso(1, [7]), caso(500, [100] * 500), caso(500, list(range(1, 101)) * 5), caso(1, list(range(1, 101)) * 5)]
+    r = random.Random(21)
+    for _ in range(6):
+        n = r.randint(1, 500)
+        casos.append(caso(r.randint(1, n), [r.randint(1, r.choice([2, 100])) for _ in range(n)]))
+    gravar("2024-concurso", casos)
+
+
+# Jogo da Vida. Oráculo com outra representação: o conjunto das células
+# vivas e um dicionário que conta, para cada posição, quantas vivas há em
+# volta (a solução usa uma matriz com moldura). Padrões clássicos conferem
+# o oráculo: bloco (não muda), pisca-pisca (período 2) e planador.
+# Restrições: 1 <= N <= 50, 1 <= Q <= 100.
+def jogo_da_vida() -> None:
+    from collections import Counter
+    def oraculo(n, q, linhas):
+        vivas = {(i, j) for i in range(n) for j in range(n) if linhas[i][j] == "1"}
+        for _ in range(q):
+            contagem = Counter((i + di, j + dj) for i, j in vivas
+                               for di in (-1, 0, 1) for dj in (-1, 0, 1) if di or dj)
+            vivas = {p for p, c in contagem.items()
+                     if 0 <= p[0] < n and 0 <= p[1] < n and (c == 3 or (c == 2 and p in vivas))}
+        return "".join("".join("1" if (i, j) in vivas else "0" for j in range(n)) + "\n" for i in range(n))
+    def caso(q, linhas):
+        return (f"{len(linhas)} {q}\n" + "".join(l + "\n" for l in linhas), oraculo(len(linhas), q, linhas))
+    bloco = ["0000", "0110", "0110", "0000"]
+    pisca = ["00000", "00100", "00100", "00100", "00000"]
+    assert oraculo(4, 7, bloco) == "".join(l + "\n" for l in bloco), "o bloco não muda"
+    assert oraculo(5, 2, pisca) == "".join(l + "\n" for l in pisca), "o pisca-pisca volta em 2 passos"
+    assert oraculo(5, 1, pisca) == "00000\n00000\n01110\n00000\n00000\n", "o pisca-pisca gira"
+    planador = ["0100000000", "0010000000", "1110000000"] + ["0" * 10] * 7
+    p4 = oraculo(10, 4, planador).split()
+    assert p4[1] == "0010000000" and p4[2] == "0001000000" and p4[3] == "0111000000", "o planador anda 1 diagonal a cada 4 passos"
+    casos = [caso(1, ["1"]), caso(1, ["0"]), caso(7, bloco), caso(1, pisca), caso(100, pisca),
+             caso(4, planador), caso(100, planador),        # o planador bate no canto e vira um bloco
+             caso(1, ["1" * 50] * 50)]                       # tudo vivo: só os 4 cantos sobrevivem
+    r = random.Random(22)
+    casos.append(caso(100, ["".join(r.choice("01") for _ in range(50)) for _ in range(50)]))   # pior caso
+    casos.append(caso(r.randint(1, 20), ["".join(r.choice("0001") for _ in range(12)) for _ in range(12)]))
+    gravar("2024-jogo-da-vida", casos)
+
+
 if __name__ == "__main__":
     for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
                   sanduiche, senha,
-                  pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras):
+                  pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras,
+                  ogro, relogio, concurso, jogo_da_vida):
         gerar()

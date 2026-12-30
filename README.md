@@ -24,6 +24,11 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 
 | Problema | Edição | Nível · Fase | Assuntos | Dificuldade |
 |---|---|---|---|---|
+| [Arara!](problemas/programacao/2025-arara/explicacao.md) | 2025 | P1 · F2 | matemática | 2/5 |
+| [Placar do Jogo](problemas/programacao/2025-placar-do-jogo/explicacao.md) | 2025 | P2 · F2 | dois ponteiros, simulação | 2/5 |
+| [Mania de Ímpar](problemas/programacao/2025-mania-de-impar/explicacao.md) | 2025 | P2 · F2 | matrizes, matemática | 3/5 |
+| [Um Desafio Muito Distinto](problemas/programacao/2025-um-desafio-muito-distinto/explicacao.md) | 2025 | P2 · F2 | guloso, busca binária | 4/5 |
+| [Feira de Artesanato](problemas/programacao/2025-feira-de-artesanato/explicacao.md) | 2025 | P2 · F2 | fila de prioridade, simulação | 4/5 |
 | [Pizzaria](problemas/programacao/2025-pizzaria/explicacao.md) | 2025 | P1 · F1 | matemática | 1/5 |
 | [Café com Leite](problemas/programacao/2025-cafe-com-leite/explicacao.md) | 2025 | P1 · F1 | condicionais | 1/5 |
 | [Fila](problemas/programacao/2025-fila/explicacao.md) | 2025 | P1 · F1 | laços, varredura | 2/5 |

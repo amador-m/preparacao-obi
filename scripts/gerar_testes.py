@@ -694,9 +694,220 @@ def jogo_da_vida() -> None:
     gravar("2024-jogo-da-vida", casos)
 
 
+
+# ===========================================================================
+# OBI 2025 · Fase 2
+# ===========================================================================
+
+# Arara!. Oráculos: força bruta (testa todas as escolhas de N gaiolas) para
+# M pequeno; para M grande, simulação gulosa (coloca cada arara na primeira
+# gaiola permitida). A solução usa a fórmula 5N - 4 <= M.
+# Restrições: 1 <= N, M <= 1000.
+def arara() -> None:
+    def bruta(n, m):
+        return "S" if any(all(b - a >= 5 for a, b in zip(c, c[1:]))
+                          for c in itertools.combinations(range(1, m + 1), n)) else "N"
+    def gulosa(n, m):
+        colocadas, ultima = 0, -10
+        for g in range(1, m + 1):
+            if g - ultima >= 5:
+                colocadas, ultima = colocadas + 1, g
+        return "S" if colocadas >= n else "N"
+    for n in range(1, 5):
+        for m in range(1, 17):
+            assert bruta(n, m) == gulosa(n, m), (n, m)
+    pares = [(2, 10), (3, 10), (3, 11), (1, 1), (2, 5), (2, 6), (1000, 1000), (200, 996), (200, 995), (1, 1000), (13, 61)]
+    assert [gulosa(*p) for p in pares[:3]] == ["S", "N", "S"], "exemplos oficiais"
+    gravar("2025-arara", [(f"{n} {m}\n", f"{gulosa(n, m)}\n") for n, m in pares])
+
+
+# Placar do Jogo. Oráculo: junta todos os gols como (minuto, quem), ordena e
+# percorre (a solução intercala as listas com dois ponteiros).
+# Restrições: 0 <= P, C <= 50, minutos de 1 a 100, sem minuto repetido.
+def placar_do_jogo() -> None:
+    def oraculo(paulo, camila):
+        p = c = 0; linhas = ["0 0"]
+        for _, quem in sorted([(m, "P") for m in paulo] + [(m, "C") for m in camila]):
+            p, c = (p + 1, c) if quem == "P" else (p, c + 1)
+            linhas.append(f"{p} {c}")
+        return "\n".join(linhas) + "\n"
+    def linha(gols): return " ".join(map(str, [len(gols)] + gols))
+    casos = [([24, 38], [1, 21, 63]), ([], [60, 70]), ([], []), ([5], []), ([1], [2]), ([2], [1]),
+             (list(range(1, 51)), list(range(51, 101))), (list(range(2, 101, 2)), list(range(1, 100, 2)))]
+    r = random.Random(23)
+    for _ in range(4):
+        minutos = r.sample(range(1, 101), r.randint(0, 100))
+        k = r.randint(0, len(minutos))
+        casos.append((sorted(minutos[:k])[:50], sorted(minutos[k:])[:50]))
+    assert oraculo([24, 38], [1, 21, 63]) == "0 0\n0 1\n0 2\n1 2\n2 2\n2 3\n", "exemplo oficial"
+    gravar("2025-placar-do-jogo", [(f"{linha(p)}\n{linha(c)}\n", oraculo(p, c)) for p, c in casos])
+
+
+# Mania de Ímpar. Oráculos:
+#  - força bruta (bandejas com até 9 biscoitos): testa todas as formas de
+#    acrescentar 0, 1 ou 2 gotas em cada biscoito e CONFERE que a bandeja
+#    ótima é única (o argumento da explicação: N * M ímpar => sem empate);
+#  - para bandejas maiores: monta as duas bandejas-padrão e escolhe a de
+#    menor soma de diferenças.
+# Restrições: 1 <= N, M <= 100, N e M ímpares, 1 <= G <= 1000.
+def mania_de_impar() -> None:
+    def organizada(b):
+        n, m = len(b), len(b[0])
+        return all((b[i][j] + b[i][j + 1]) % 2 == 1 for i in range(n) for j in range(m - 1)) and \
+               all((b[i][j] + b[i + 1][j]) % 2 == 1 for i in range(n - 1) for j in range(m))
+    def bruta(b):
+        n, m = len(b), len(b[0]); melhores = []
+        for extra in itertools.product(range(3), repeat=n * m):
+            nova = [[b[i][j] + extra[i * m + j] for j in range(m)] for i in range(n)]
+            if organizada(nova):
+                melhores.append((sum(extra), nova))
+        menor = min(c for c, _ in melhores)
+        otimas = [t for c, t in melhores if c == menor]
+        assert len(otimas) == 1, "a bandeja ótima deveria ser única"
+        return menor, otimas[0]
+    def por_padroes(b):
+        n, m = len(b), len(b[0]); candidatas = []
+        for comeca_impar in (True, False):
+            nova = [[g if (g % 2 == 1) == (((i + j) % 2 == 0) == comeca_impar) else g + 1
+                     for j, g in enumerate(linha)] for i, linha in enumerate(b)]
+            candidatas.append((sum(map(sum, nova)) - sum(map(sum, b)), nova))
+        return min(candidatas)
+    def saida(custo, b): return f"{custo}\n" + "".join(" ".join(map(str, l)) + "\n" for l in b)
+    def entrada(b): return f"{len(b)} {len(b[0])}\n" + "".join(" ".join(map(str, l)) + "\n" for l in b)
+    r = random.Random(24)
+    pequenas = [[[1, 2, 1], [2, 2, 2], [1, 2, 1]], [[1, 2, 3, 4, 5]], [[7]], [[1000]], [[2, 2, 2]]]
+    pequenas += [[[r.randint(1, 1000) for _ in range(m)] for _ in range(n)] for n, m in [(1, 3), (3, 3), (1, 7), (3, 1)]]
+    casos = []
+    for b in pequenas:
+        if len(b) * len(b[0]) <= 9:
+            esperado = bruta(b)
+            assert esperado == por_padroes(b), "os dois oráculos discordam"
+        else:
+            esperado = por_padroes(b)
+        casos.append((entrada(b), saida(*esperado)))
+    for n, m in [(5, 5), (99, 99), (1, 99)]:
+        b = [[r.randint(1, 1000) for _ in range(m)] for _ in range(n)]
+        casos.append((entrada(b), saida(*por_padroes(b))))
+    gravar("2025-mania-de-impar", casos)
+
+
+# Um Desafio Muito Distinto. Oráculos:
+#  - força bruta (intervalos pequenos): simula o jogo testando todas as
+#    ordens de valores distintos e guarda o maior número de rodadas;
+#  - fórmula com raiz quadrada inteira (math.isqrt), corrigida para cima e
+#    para baixo (a solução usa busca binária).
+# Restrições: 1 <= P <= 50.000, 1 <= L <= 10^12, 1 <= A <= B <= 2 * 10^9.
+def um_desafio_muito_distinto() -> None:
+    def bruta(l, a, b):
+        melhor = 0
+        def jogar(usados, soma, rodadas):
+            nonlocal melhor
+            melhor = max(melhor, rodadas)
+            if soma >= l:
+                return
+            for x in range(a, b + 1):
+                if x not in usados:
+                    jogar(usados | {x}, soma + x, rodadas + 1)
+        jogar(frozenset(), 0, 0)
+        return melhor
+    def formula(l, a, b):
+        # maior m com m*a + m*(m-1)/2 < l, ou seja, m^2 + (2a-1)m - 2l < 0
+        m = max(0, (math.isqrt((2 * a - 1) ** 2 + 8 * (l - 1)) - (2 * a - 1)) // 2)
+        while m * a + m * (m - 1) // 2 >= l:
+            m -= 1
+        while (m + 1) * a + (m + 1) * m // 2 < l:
+            m += 1
+        return min(m, b - a) + 1
+    for l in range(1, 30):
+        for a in range(1, 6):
+            for b in range(a, a + 5):
+                assert bruta(l, a, b) == formula(l, a, b), (l, a, b)
+    exemplos = [(7, 3, 7, 2), (8, 3, 7, 3), (10, 1, 3, 3), (20, 10, 11, 2), (40, 1, 10, 9), (40, 10, 20, 4), (5, 5, 5, 1)]
+    assert all(formula(l, a, b) == x for l, a, b, x in exemplos), "exemplos oficiais"
+    partidas_lista = [[(l, a, b) for l, a, b, _ in exemplos],
+                      [(10 ** 12, 1, 2 * 10 ** 9), (10 ** 12, 2 * 10 ** 9, 2 * 10 ** 9), (1, 1, 1), (1, 1, 2 * 10 ** 9),
+                       (10 ** 12, 1, 1414213), (10 ** 12, 10 ** 6, 2 * 10 ** 9), (2, 1, 2)]]
+    r = random.Random(25)
+    for _ in range(3):
+        partidas_lista.append([(r.randint(1, 60), a, a + r.randint(0, 6)) for a in [r.randint(1, 10) for _ in range(20)]])
+    grandes = []
+    for _ in range(5000):
+        a = r.randint(1, 2 * 10 ** 9); b = r.randint(a, min(2 * 10 ** 9, a + r.choice([10, 10 ** 6, 2 * 10 ** 9])))
+        grandes.append((r.randint(1, 10 ** 12), r.choice([1, a]), b))
+    partidas_lista.append(grandes)
+    casos = [(f"{len(p)}\n" + "".join(f"{l} {a} {b}\n" for l, a, b in p),
+              "".join(f"{formula(l, a, b)}\n" for l, a, b in p)) for p in partidas_lista]
+    gravar("2025-um-desafio-muito-distinto", casos)
+
+
+# Feira de Artesanato. Oráculos:
+#  - força bruta O(N x C): para cada cliente, procura o item certo
+#    percorrendo todos;
+#  - para casos maiores: listas ordenadas por preço com um ponteiro que só
+#    avança (itens só saem, nunca voltam). Esse segundo método é conferido
+#    contra a força bruta antes de ser usado.
+# Restrições: 1 <= N, T, C <= 100.000, 1 <= p <= 10^6, 0 <= u <= T.
+def feira_de_artesanato() -> None:
+    def bruta(tipos, precos, clientes):
+        vendido = [False] * len(tipos); total = 0
+        for u in clientes:
+            candidatos = [(precos[i], tipos[i], i) for i in range(len(tipos))
+                          if not vendido[i] and (u == 0 or tipos[i] == u)]
+            if candidatos:
+                p, _, i = min(candidatos); vendido[i] = True; total += p
+        return total
+    def ponteiros(tipos, precos, clientes, t_max):
+        ordem_geral = sorted(range(len(tipos)), key=lambda i: (precos[i], tipos[i]))
+        por_tipo = [[] for _ in range(t_max + 1)]
+        for i in ordem_geral:
+            por_tipo[tipos[i]].append(i)
+        prox = [0] * (t_max + 1); prox_geral = 0; vendido = [False] * len(tipos); total = 0
+        for u in clientes:
+            if u == 0:
+                while prox_geral < len(ordem_geral) and vendido[ordem_geral[prox_geral]]:
+                    prox_geral += 1
+                if prox_geral < len(ordem_geral):
+                    i = ordem_geral[prox_geral]; vendido[i] = True; total += precos[i]
+            else:
+                lista = por_tipo[u]
+                while prox[u] < len(lista) and vendido[lista[prox[u]]]:
+                    prox[u] += 1
+                if prox[u] < len(lista):
+                    i = lista[prox[u]]; vendido[i] = True; total += precos[i]
+        return total
+    def entrada(t_max, tipos, precos, clientes):
+        return (f"{len(tipos)} {t_max}\n{' '.join(map(str, tipos))}\n{' '.join(map(str, precos))}\n"
+                f"{len(clientes)}\n{' '.join(map(str, clientes))}\n")
+    ex1 = ([4, 2, 3, 1, 10, 1, 1, 4], [34, 50, 156, 81, 97, 12, 3, 3], [0, 1, 0, 1, 5, 4, 1], 10)
+    ex2 = ([1, 1, 2, 1, 2, 2, 1], [7, 3, 4, 1, 8, 5, 10], [0, 2, 0, 0, 1, 1, 1, 1], 2)
+    assert bruta(*ex1[:3]) == 133 == ponteiros(*ex1) and bruta(*ex2[:3]) == 30 == ponteiros(*ex2), "exemplos oficiais"
+    r = random.Random(26)
+    def sorteio(n, t, c, preco_max, indecisos):
+        tipos = [r.randint(1, t) for _ in range(n)]
+        precos = [r.randint(1, preco_max) for _ in range(n)]
+        clientes = [0 if r.random() < indecisos else r.randint(1, t) for _ in range(c)]
+        return tipos, precos, clientes, t
+    for _ in range(300):   # confere o oráculo eficiente contra a força bruta
+        x = sorteio(r.randint(1, 12), r.randint(1, 4), r.randint(1, 15), r.choice([1, 3, 1000]), r.random())
+        assert bruta(*x[:3]) == ponteiros(*x), x
+    casos = [ex1, ex2, ([1], [5], [0, 0, 1], 1), ([2], [5], [1], 3),
+             ([1, 2], [7, 7], [0], 2),                       # empate de preço: o indeciso leva o tipo 1
+             ([1, 2], [7, 7], [0, 2], 2),                    # ...então quem quer o tipo 2 ainda encontra (14)
+             ([1, 2], [7, 7], [0, 1], 2),                    # ...e quem quer o tipo 1 fica sem nada (7)
+             ([3, 1, 2, 1], [5, 5, 5, 9], [0, 0, 1, 2, 3], 3),  # três tipos empatados: indecisos levam 1 e 2
+             sorteio(60, 5, 80, 1, 0.5),                       # todos os preços iguais a 1
+             sorteio(60, 2, 80, 50, 0.3)]
+    for n, t, c, pm, ind in [(20000, 50, 20000, 10 ** 6, 0.5), (20000, 20000, 20000, 10 ** 6, 0.0), (20000, 3, 20000, 10 ** 6, 1.0)]:
+        casos.append(sorteio(n, t, c, pm, ind))
+    gravar("2025-feira-de-artesanato",
+           [(entrada(t_max, tipos, precos, clientes), f"{ponteiros(tipos, precos, clientes, t_max)}\n")
+            for tipos, precos, clientes, t_max in casos])
+
+
 if __name__ == "__main__":
     for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
                   sanduiche, senha,
                   pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras,
-                  ogro, relogio, concurso, jogo_da_vida):
+                  ogro, relogio, concurso, jogo_da_vida,
+                  arara, placar_do_jogo, mania_de_impar, um_desafio_muito_distinto, feira_de_artesanato):
         gerar()

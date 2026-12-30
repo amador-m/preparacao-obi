@@ -1,0 +1,58 @@
+{
+  "id": "2024-alfabeto-alienigena",
+  "titulo": "Alfabeto Alienígena",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "alfabeto",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2p2.pdf"
+    },
+    {
+      "nivel": "pj",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2pj.pdf"
+    },
+    {
+      "nivel": "p1",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2p1.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "strings",
+    "conjuntos"
+  ],
+  "dificuldade": 1,
+  "complexidade": "O(K + N)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f2pj_alfabeto.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase2/programacao/cadernos/"
+    }
+  ]
+}

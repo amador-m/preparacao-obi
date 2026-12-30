@@ -1,0 +1,44 @@
+{
+  "id": "2024-danca-de-formatura",
+  "titulo": "Dança de Formatura",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "danca",
+  "aparicoes": [
+    {
+      "nivel": "p1",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2p1.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 2,
+      "turno": "A",
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "matrizes",
+    "simulacao"
+  ],
+  "dificuldade": 3,
+  "complexidade": "O(P + N · M)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f2p1_danca.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p1/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase2/programacao/cadernos/"
+    }
+  ]
+}

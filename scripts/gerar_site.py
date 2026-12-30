@@ -85,6 +85,7 @@ ASSUNTOS = {
     "varredura": "Varredura",
     "busca-binaria": "Busca binária",
     "fila-de-prioridade": "Fila de prioridade",
+    "union-find": "Union-Find",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)

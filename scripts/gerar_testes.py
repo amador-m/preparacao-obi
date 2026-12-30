@@ -904,10 +904,168 @@ def feira_de_artesanato() -> None:
             for tipos, precos, clientes, t_max in casos])
 
 
+
+# ===========================================================================
+# OBI 2024 · Fase 2 · Turno A
+# ===========================================================================
+
+# Avenida. Oráculo: distância até cada um dos 6 pontos, pegando a menor
+# (a solução usa D % 400). Restrições: 0 <= D <= 2000.
+def avenida() -> None:
+    def oraculo(d): return min(abs(d - p) for p in range(0, 2001, 400))
+    ds = [720, 30, 1434, 400, 0, 2000, 200, 199, 201, 1999, 1801, 1800]
+    assert [oraculo(d) for d in ds[:4]] == [80, 30, 166, 0], "exemplos oficiais"
+    gravar("2024-avenida", [(f"{d}\n", f"{oraculo(d)}\n") for d in ds])
+
+
+# Alfabeto Alienígena. Oráculo: procura cada caractere da mensagem no
+# alfabeto percorrendo a string (sem conjunto). Restrições: 1 <= K <= 68,
+# 1 <= N <= 1000, símbolos a-z, A-Z, 0-9, + - * / # !
+def alfabeto_alienigena() -> None:
+    simbolos = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-*/#!"
+    assert len(simbolos) == 68
+    def oraculo(alf, msg):
+        for c in msg:
+            achou = False
+            for a in alf:
+                if a == c:
+                    achou = True
+            if not achou:
+                return "N"
+        return "S"
+    casos = [("!1ob", "ob1!!"), ("a", "aabab"), ("abcdefghijklmnopqrstuvwxyz", "olimpiadabrasileiradeinformatica"),
+             ("0123+-!ABCD", "OBI!OBI"), (simbolos, simbolos * 14), ("o", "O"), ("#", "#" * 1000), ("+-*/", "+-*/x")]
+    r = random.Random(27)
+    for _ in range(4):
+        alf = "".join(r.sample(simbolos, r.randint(1, 68)))
+        fonte = alf if r.random() < 0.5 else simbolos
+        casos.append((alf, "".join(r.choice(fonte) for _ in range(r.randint(1, 1000)))))
+    casos = [(a, m[:1000]) for a, m in casos]
+    assert [oraculo(*c) for c in casos[:4]] == ["S", "N", "S", "N"], "exemplos oficiais"
+    gravar("2024-alfabeto-alienigena", [(f"{len(a)} {len(m)}\n{a}\n{m}\n", f"{oraculo(a, m)}\n") for a, m in casos])
+
+
+# Dança de Formatura. Oráculo: monta a grade de verdade e troca linhas e
+# colunas inteiras a cada comando (a solução só guarda as permutações).
+# Restrições: N * M <= 10^6, P <= 5 * 10^5; aqui, tamanhos menores para não
+# inchar o repositório (o limite foi conferido com os casos oficiais).
+def danca_de_formatura() -> None:
+    def oraculo(n, m, comandos):
+        grade = [[i * m + j + 1 for j in range(m)] for i in range(n)]
+        for t, a, b in comandos:
+            if t == "L":
+                grade[a - 1], grade[b - 1] = grade[b - 1], grade[a - 1]
+            else:
+                for linha in grade:
+                    linha[a - 1], linha[b - 1] = linha[b - 1], linha[a - 1]
+        return "".join(" ".join(map(str, l)) + "\n" for l in grade)
+    def entrada(n, m, comandos):
+        return f"{n} {m} {len(comandos)}\n" + "".join(f"{t} {a} {b}\n" for t, a, b in comandos)
+    exemplos = [(4, 3, [("C", 1, 3), ("L", 1, 4), ("C", 3, 2)]), (1, 6, [("C", 2, 5), ("C", 1, 2), ("C", 4, 3), ("C", 1, 2)]),
+                (5, 2, [("C", 1, 2), ("L", 1, 3), ("L", 1, 4), ("C", 2, 1), ("L", 5, 3), ("C", 2, 1)])]
+    assert oraculo(*exemplos[0]) == "12 10 11\n6 4 5\n9 7 8\n3 1 2\n", "exemplo oficial"
+    r = random.Random(28)
+    def sorteio(n, m, p):
+        cmds = []
+        for _ in range(p):
+            if (r.random() < 0.5 and n > 1) or m == 1:
+                a, b = r.sample(range(1, n + 1), 2); cmds.append(("L", a, b))
+            else:
+                a, b = r.sample(range(1, m + 1), 2); cmds.append(("C", a, b))
+        return n, m, cmds
+    casos = exemplos + [(2, 1, [("L", 1, 2)]), (1, 2, [("C", 1, 2), ("C", 2, 1)]),
+                        sorteio(1, 1000, 1000), sorteio(1000, 2, 1000), sorteio(30, 40, 500), sorteio(100, 100, 20000)]
+    gravar("2024-danca-de-formatura", [(entrada(*c), oraculo(*c)) for c in casos])
+
+
+# Concatena Dígitos. Oráculos:
+#  - força bruta (somar todos os pares) para trechos curtos;
+#  - método incremental: acrescentar o dígito d a uma lista com k dígitos e
+#    soma S cria os pares (x, d) e (d, x), que somam 11*S + 11*k*d
+#    (a solução usa a fórmula fechada 11*(n-1)*soma).
+# Restrições: 1 <= N, Q <= 10^5, dígitos de 1 a 9.
+def concatena_digitos() -> None:
+    def bruta(ds):
+        return sum(10 * a + b for i, a in enumerate(ds) for j, b in enumerate(ds) if i != j)
+    def incremental(ds):
+        pot = soma = 0
+        for k, d in enumerate(ds):
+            pot += 11 * soma + 11 * k * d
+            soma += d
+        return pot
+    r = random.Random(29)
+    for _ in range(300):
+        ds = [r.randint(1, 9) for _ in range(r.randint(1, 30))]
+        assert bruta(ds) == incremental(ds)
+    def caso(digitos, consultas):
+        return (f"{len(digitos)} {len(consultas)}\n{' '.join(map(str, digitos))}\n" + "".join(f"{l} {rr}\n" for l, rr in consultas),
+                "".join(f"{incremental(digitos[l - 1:rr])}\n" for l, rr in consultas))
+    ex = [1, 1, 2, 3, 9]
+    assert [incremental(ex[l - 1:rr]) for l, rr in [(1, 3), (1, 5), (2, 4), (3, 3)]] == [88, 704, 132, 0], "exemplo oficial"
+    casos = [caso(ex, [(1, 3), (1, 5), (2, 4), (3, 3)]), caso([5], [(1, 1)]), caso([9] * 1000, [(1, 1000), (500, 500), (1, 2)])]
+    for n, q in [(50, 50), (300, 300), (3000, 200)]:
+        ds = [r.randint(1, 9) for _ in range(n)]
+        consultas = []
+        for _ in range(q):
+            l = r.randint(1, n); consultas.append((l, r.randint(l, n)))
+        casos.append(caso(ds, consultas))
+    gravar("2024-concatena-digitos", casos)
+
+
+# Cubo Preto. Oráculo: percorre todos os N^3 cubinhos e conta em quantas
+# faces do cubo grande cada um encosta (a solução usa as fórmulas).
+# Restrições: 2 <= N <= 100.
+def cubo_preto() -> None:
+    def oraculo(n):
+        cont = [0, 0, 0, 0]
+        borda = lambda x: x == 0 or x == n - 1
+        for x in range(n):
+            for y in range(n):
+                for z in range(n):
+                    cont[borda(x) + borda(y) + borda(z)] += 1
+        return "".join(f"{c}\n" for c in cont)
+    ns = [4, 2, 3, 5, 10, 37, 99, 100]
+    assert oraculo(4) == "8\n24\n24\n8\n" and oraculo(2) == "0\n0\n0\n8\n", "exemplos oficiais"
+    gravar("2024-cubo-preto", [(f"{n}\n", oraculo(n)) for n in ns])
+
+
+# Jogo do Poder. Oráculo: simula o jogo a partir de CADA célula com a
+# estratégia gulosa (sempre luta com o monstro mais fraco da fronteira, usando
+# uma fila de prioridade). A solução usa a árvore de componentes.
+# Restrições: N * M <= 10^5, 1 <= P <= 10^9.
+def jogo_do_poder() -> None:
+    import heapq
+    def oraculo(n, m, g):
+        res = []
+        for s in range(n * m):
+            forca, visto, fronteira = g[s], {s}, []
+            def abre(c):
+                i, j = divmod(c, m)
+                for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                    if 0 <= a < n and 0 <= b < m and a * m + b not in visto:
+                        visto.add(a * m + b); heapq.heappush(fronteira, (g[a * m + b], a * m + b))
+            abre(s)
+            while fronteira and fronteira[0][0] <= forca:
+                p, c = heapq.heappop(fronteira); forca += p; abre(c)
+            res.append(forca)
+        return "".join(" ".join(map(str, res[i * m:(i + 1) * m])) + "\n" for i in range(n))
+    def entrada(n, m, g): return f"{n} {m}\n" + "".join(" ".join(map(str, g[i * m:(i + 1) * m])) + "\n" for i in range(n))
+    ex1 = (2, 3, [2, 3, 9, 1, 7, 200])
+    assert oraculo(*ex1) == "6 6 22\n1 22 222\n", "exemplo oficial"
+    ex2 = (1, 7, [6, 3, 10, 1, 20, 7, 7])
+    assert oraculo(*ex2) == "9 3 54 1 54 14 14\n", "exemplo oficial"
+    r = random.Random(30)
+    casos = [ex1, ex2, (1, 1, [5]), (1, 2, [3, 3]), (2, 2, [10 ** 9] * 4), (1, 6, [1, 2, 4, 8, 16, 32]), (1, 6, [32, 16, 8, 4, 2, 1])]
+    for n, m, pmax in [(1, 300, 2), (1, 300, 10 ** 9), (20, 20, 5), (30, 30, 10 ** 9), (8, 50, 100)]:
+        casos.append((n, m, [r.randint(1, pmax) for _ in range(n * m)]))
+    gravar("2024-jogo-do-poder", [(entrada(*c), oraculo(*c)) for c in casos])
+
+
 if __name__ == "__main__":
     for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
                   sanduiche, senha,
                   pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras,
                   ogro, relogio, concurso, jogo_da_vida,
-                  arara, placar_do_jogo, mania_de_impar, um_desafio_muito_distinto, feira_de_artesanato):
+                  arara, placar_do_jogo, mania_de_impar, um_desafio_muito_distinto, feira_de_artesanato,
+                  avenida, alfabeto_alienigena, danca_de_formatura, concatena_digitos, cubo_preto, jogo_do_poder):
         gerar()

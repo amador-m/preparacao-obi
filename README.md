@@ -36,6 +36,12 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 | [Dieta](problemas/programacao/2025-dieta/explicacao.md) | 2025 | P2 · F1 | laços, matemática | 1/5 |
 | [Cafeteria](problemas/programacao/2025-cafeteria/explicacao.md) | 2025 | P2 · F1 | força bruta, matemática | 2/5 |
 | [Gráfico de Barras](problemas/programacao/2025-grafico-de-barras/explicacao.md) | 2025 | P2 · F1 | matrizes, laços | 2/5 |
+| [Avenida](problemas/programacao/2024-avenida/explicacao.md) | 2024 | P1 · F2 (A) | matemática | 1/5 |
+| [Dança de Formatura](problemas/programacao/2024-danca-de-formatura/explicacao.md) | 2024 | P1 · F2 (A) | matrizes, simulação | 3/5 |
+| [Cubo Preto](problemas/programacao/2024-cubo-preto/explicacao.md) | 2024 | P2 · F2 (A) | matemática, geometria | 1/5 |
+| [Alfabeto Alienígena](problemas/programacao/2024-alfabeto-alienigena/explicacao.md) | 2024 | P2 · F2 (A) | strings, conjuntos | 1/5 |
+| [Concatena Dígitos](problemas/programacao/2024-concatena-digitos/explicacao.md) | 2024 | P2 · F2 (A) | somas de prefixo | 3/5 |
+| [Jogo do Poder](problemas/programacao/2024-jogo-do-poder/explicacao.md) | 2024 | P2 · F2 (A) | Union-Find, guloso | 5/5 |
 | [Ogro](problemas/programacao/2024-ogro/explicacao.md) | 2024 | P2 · F1 | condicionais | 1/5 |
 | [Relógio](problemas/programacao/2024-relogio/explicacao.md) | 2024 | P2 · F1 | matemática | 2/5 |
 | [Concurso](problemas/programacao/2024-concurso/explicacao.md) | 2024 | P2 · F1 | ordenação | 2/5 |

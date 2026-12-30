@@ -1061,11 +1061,123 @@ def jogo_do_poder() -> None:
     gravar("2024-jogo-do-poder", [(entrada(*c), oraculo(*c)) for c in casos])
 
 
+
+# ===========================================================================
+# OBI 2024 · Fase 2 · Turno B
+# ===========================================================================
+
+# Game Show. Oráculo: lê o caminho como número binário, "1" + bits
+# (E = 0, D = 1). A solução simula porta a porta. Restrições: 1 <= N <= 20.
+def game_show() -> None:
+    def oraculo(s): return int("1" + s.replace("E", "0").replace("D", "1"), 2)
+    caminhos = ["EEDE", "ED", "EEEEEEEE", "E", "D", "D" * 20, "E" * 20, "DE" * 10, "ED" * 10]
+    r = random.Random(31)
+    caminhos += ["".join(r.choice("ED") for _ in range(r.randint(1, 20))) for _ in range(3)]
+    assert [oraculo(c) for c in caminhos[:3]] == [18, 5, 256], "exemplos oficiais"
+    gravar("2024-game-show", [(f"{len(c)}\n{c}\n", f"{oraculo(c)}\n") for c in caminhos])
+
+
+# Salada de Frutas. Oráculo: força bruta sobre todas as escolhas de "no
+# máximo uma fruta por tipo" (casos pequenos) e programação dinâmica tipo
+# mochila (casos maiores). A solução é gulosa.
+# Restrições: 1 <= R <= 10.000, 1 <= N <= 100, 1 <= T, P <= 100.
+def salada_de_frutas() -> None:
+    def bruta(r_, frutas):
+        por_tipo = {}
+        for t, p in frutas:
+            por_tipo.setdefault(t, []).append(p)
+        melhor = 0
+        for escolha in itertools.product(*[[None] + ps for ps in por_tipo.values()]):
+            precos = [p for p in escolha if p is not None]
+            if sum(precos) <= r_:
+                melhor = max(melhor, len(precos))
+        return melhor
+    def mochila(r_, frutas):
+        por_tipo = {}
+        for t, p in frutas:
+            por_tipo.setdefault(t, []).append(p)
+        menos = [0] + [float("inf")] * len(por_tipo)   # menos[k] = menor gasto para levar k tipos
+        for precos in por_tipo.values():
+            for k in range(len(por_tipo), 0, -1):
+                menos[k] = min(menos[k], menos[k - 1] + min(precos))
+        return max(k for k in range(len(menos)) if menos[k] <= r_)
+    def caso(r_, frutas): return (f"{r_} {len(frutas)}\n" + "".join(f"{t} {p}\n" for t, p in frutas), f"{mochila(r_, frutas)}\n")
+    ex = [(50, [(1, 22), (3, 30), (2, 10), (4, 12), (3, 19), (2, 25)]), (10, [(1, 18), (1, 11), (1, 31), (1, 14)]),
+          (42, [(3, 5), (8, 22), (1, 58), (72, 14), (37, 22), (5, 100)])]
+    assert [bruta(*e) for e in ex] == [3, 0, 3] == [mochila(*e) for e in ex], "exemplos oficiais"
+    r = random.Random(32)
+    for _ in range(200):
+        frutas = [(r.randint(1, 4), r.randint(1, 30)) for _ in range(r.randint(1, 7))]
+        rr = r.randint(1, 80)
+        assert bruta(rr, frutas) == mochila(rr, frutas)
+    casos = [caso(*e) for e in ex] + [caso(1, [(1, 1)]), caso(10000, [(t, 100) for t in range(1, 101)]),
+                                      caso(99, [(t, 100) for t in range(1, 101)]), caso(5, [(7, 5), (7, 1), (7, 3)])]
+    for _ in range(3):
+        caso_frutas = [(r.randint(1, 100), r.randint(1, 100)) for _ in range(100)]
+        casos.append(caso(r.randint(1, 3000), caso_frutas))
+    gravar("2024-salada-de-frutas", casos)
+
+
+# Trio de Palitinhos. Oráculos: força bruta O(N^3) para N pequeno; para N
+# maior, para cada par (i, j) uma busca binária (bisect) conta os k > j com
+# A[k] < A[i] + A[j]. A solução usa dois ponteiros.
+# Restrições: 3 <= N <= 1500, 1 <= A_i <= 10^9.
+def trio_de_palitinhos() -> None:
+    import bisect
+    def bruta(a):
+        return sum(1 for x, y, z in itertools.combinations(sorted(a), 3) if x + y > z)
+    def com_bisect(a):
+        a = sorted(a); total = 0
+        for i in range(len(a)):
+            for j in range(i + 1, len(a)):
+                total += bisect.bisect_left(a, a[i] + a[j], j + 1) - (j + 1)
+        return total
+    ex = [[7, 4, 3, 6, 3], [20, 4, 7, 1, 3, 7, 6, 12], [9, 5, 5, 5, 9, 5]]
+    assert [bruta(e) for e in ex] == [6, 12, 20] == [com_bisect(e) for e in ex], "exemplos oficiais"
+    r = random.Random(33)
+    for _ in range(200):
+        a = [r.randint(1, 12) for _ in range(r.randint(3, 12))]
+        assert bruta(a) == com_bisect(a)
+    def caso(a): return (f"{len(a)}\n{' '.join(map(str, a))}\n", f"{com_bisect(a)}\n")
+    casos = [caso(e) for e in ex] + [caso([1, 2, 3]), caso([1, 1, 1]), caso([10 ** 9] * 3), caso([1, 10 ** 9, 10 ** 9 - 1]),
+                                     caso([3] * 40 + [7] * 40), caso([r.randint(1, 100) for _ in range(300)]),
+                                     caso([r.randint(1, 10 ** 9) for _ in range(600)])]
+    gravar("2024-trio-de-palitinhos", casos)
+
+
+# Remove Dígitos. Oráculo: busca em largura (BFS) a partir de N, em que cada
+# jogada vai de n para n - d; a primeira vez que chegamos ao 0 é o mínimo. Também
+# conferimos que a estratégia gulosa (sempre o maior dígito) dá o mesmo
+# resultado nos casos testados. A solução usa programação dinâmica de 1 até N.
+# Restrições: 1 <= N <= 100.000.
+def remove_digitos() -> None:
+    def bfs(n):
+        dist = {n: 0}; fila = deque([n])
+        while fila:
+            x = fila.popleft()
+            if x == 0:
+                return dist[0]
+            for d in set(str(x)):
+                y = x - int(d)
+                if d != "0" and y not in dist:
+                    dist[y] = dist[x] + 1; fila.append(y)
+    def guloso(n):
+        passos = 0
+        while n:
+            n -= int(max(str(n))); passos += 1
+        return passos
+    ns = [23, 14, 437, 1, 9, 10, 19, 100, 99999, 100000, 54321]
+    assert [bfs(n) for n in ns[:3]] == [5, 3, 75], "exemplos oficiais"
+    assert all(bfs(n) == guloso(n) for n in ns)
+    gravar("2024-remove-digitos", [(f"{n}\n", f"{bfs(n)}\n") for n in ns])
+
+
 if __name__ == "__main__":
     for gerar in (idade, zero, tempo, cifra, media, passatempo, retangulo, calculo, lista, poligrama,
                   sanduiche, senha,
                   pizzaria, cafe_com_leite, fila, festa_junina, dieta, cafeteria, grafico_de_barras,
                   ogro, relogio, concurso, jogo_da_vida,
                   arara, placar_do_jogo, mania_de_impar, um_desafio_muito_distinto, feira_de_artesanato,
-                  avenida, alfabeto_alienigena, danca_de_formatura, concatena_digitos, cubo_preto, jogo_do_poder):
+                  avenida, alfabeto_alienigena, danca_de_formatura, concatena_digitos, cubo_preto, jogo_do_poder,
+                  game_show, salada_de_frutas, trio_de_palitinhos, remove_digitos):
         gerar()

@@ -86,6 +86,7 @@ ASSUNTOS = {
     "busca-binaria": "Busca binária",
     "fila-de-prioridade": "Fila de prioridade",
     "union-find": "Union-Find",
+    "programacao-dinamica": "Programação dinâmica",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)

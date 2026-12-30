@@ -1,0 +1,36 @@
+{
+  "id": "2024-remove-digitos",
+  "titulo": "Remove Dígitos",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "remove",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "B",
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2p2-B.pdf"
+    }
+  ],
+  "assuntos": [
+    "programacao-dinamica"
+  ],
+  "dificuldade": 3,
+  "complexidade": "O(N · dígitos)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f2p2_remove.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (caderno e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase2b/programacao/cadernos/"
+    }
+  ]
+}

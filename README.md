@@ -42,6 +42,10 @@ e, em breve, questões autorais organizadas por assunto e dificuldade.
 | [Alfabeto Alienígena](problemas/programacao/2024-alfabeto-alienigena/explicacao.md) | 2024 | P2 · F2 (A) | strings, conjuntos | 1/5 |
 | [Concatena Dígitos](problemas/programacao/2024-concatena-digitos/explicacao.md) | 2024 | P2 · F2 (A) | somas de prefixo | 3/5 |
 | [Jogo do Poder](problemas/programacao/2024-jogo-do-poder/explicacao.md) | 2024 | P2 · F2 (A) | Union-Find, guloso | 5/5 |
+| [Game Show](problemas/programacao/2024-game-show/explicacao.md) | 2024 | P2 · F2 (B) | simulação, matemática | 1/5 |
+| [Salada de Frutas](problemas/programacao/2024-salada-de-frutas/explicacao.md) | 2024 | P2 · F2 (B) | guloso, ordenação | 2/5 |
+| [Trio de Palitinhos](problemas/programacao/2024-trio-de-palitinhos/explicacao.md) | 2024 | P2 · F2 (B) | ordenação, dois ponteiros | 3/5 |
+| [Remove Dígitos](problemas/programacao/2024-remove-digitos/explicacao.md) | 2024 | P2 · F2 (B) | programação dinâmica | 3/5 |
 | [Ogro](problemas/programacao/2024-ogro/explicacao.md) | 2024 | P2 · F1 | condicionais | 1/5 |
 | [Relógio](problemas/programacao/2024-relogio/explicacao.md) | 2024 | P2 · F1 | matemática | 2/5 |
 | [Concurso](problemas/programacao/2024-concurso/explicacao.md) | 2024 | P2 · F1 | ordenação | 2/5 |

@@ -1,0 +1,38 @@
+{
+  "id": "2024-trio-de-palitinhos",
+  "titulo": "Trio de Palitinhos",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "trio",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": "B",
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f2p2-B.pdf"
+    }
+  ],
+  "assuntos": [
+    "ordenacao",
+    "dois-ponteiros",
+    "geometria"
+  ],
+  "dificuldade": 3,
+  "complexidade": "O(N²)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f2p2_trio.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (caderno e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase2b/programacao/cadernos/"
+    }
+  ]
+}

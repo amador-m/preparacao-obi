@@ -1,0 +1,44 @@
+{
+  "id": "2024-jogo-da-vida",
+  "titulo": "Jogo da Vida",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "jogo",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1p2.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 4,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "simulacao",
+    "matrizes"
+  ],
+  "dificuldade": 2,
+  "complexidade": "O(Q · N²)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f1p2_jogo.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase1/programacao/cadernos/"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "2024-concurso",
+  "titulo": "Concurso",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2024,
+  "nome_arquivo_oficial": "concurso",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1p2.pdf"
+    },
+    {
+      "nivel": "pj",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1pj.pdf"
+    },
+    {
+      "nivel": "p1",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1p1.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 1,
+      "turno": null,
+      "tarefa": 2,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/provas/ProvaOBI2024_f1ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "ordenacao"
+  ],
+  "dificuldade": 2,
+  "complexidade": "O(N log N)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2024/gabaritos/2024f1pj_concurso.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2024/fase1/programacao/cadernos/"
+    }
+  ]
+}

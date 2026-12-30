@@ -83,6 +83,8 @@ ASSUNTOS = {
     "bitmask": "Máscaras de bits",
     "contagem": "Contagem",
     "varredura": "Varredura",
+    "busca-binaria": "Busca binária",
+    "fila-de-prioridade": "Fila de prioridade",
 }
 
 # código da linguagem -> (nome exibido, classe usada pelo highlight.js)

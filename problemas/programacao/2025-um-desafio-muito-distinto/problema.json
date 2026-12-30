@@ -1,0 +1,45 @@
+{
+  "id": "2025-um-desafio-muito-distinto",
+  "titulo": "Um Desafio Muito Distinto",
+  "modalidade": "programacao",
+  "origem": "oficial",
+  "edicao": 2025,
+  "nome_arquivo_oficial": "distinto",
+  "aparicoes": [
+    {
+      "nivel": "p2",
+      "fase": 2,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f2p2.pdf"
+    },
+    {
+      "nivel": "ps",
+      "fase": 2,
+      "turno": null,
+      "tarefa": 3,
+      "caderno": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/provas/ProvaOBI2025_f2ps.pdf"
+    }
+  ],
+  "assuntos": [
+    "guloso",
+    "busca-binaria",
+    "matematica"
+  ],
+  "dificuldade": 4,
+  "complexidade": "O(P · log B)",
+  "solucoes": {
+    "python": "solucoes/solucao.py"
+  },
+  "gabarito_oficial": "https://olimpiada.ic.unicamp.br/static/extras/obi2025/gabaritos/2025f2p2_distinto.zip",
+  "referencias": [
+    {
+      "titulo": "Pratique (correção automática oficial)",
+      "url": "https://olimpiada.ic.unicamp.br/pratique/p2/"
+    },
+    {
+      "titulo": "Página oficial da prova (cadernos e soluções de exemplo)",
+      "url": "https://olimpiada.ic.unicamp.br/passadas/OBI2025/fase2/programacao/"
+    }
+  ]
+}
